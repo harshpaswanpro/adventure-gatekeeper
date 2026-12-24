@@ -1,0 +1,28 @@
+data: data/tours.csv
+
+# How a missing limit is treated. A blank is never read as "safe".
+light_kg: 80            # the lowest weight limit stated anywhere in the file, so lighter people are not asked about
+common_share: 0.10      # if at least this share of an activity's tours state a weight limit, heavier people must ask when it is missing
+adult: 18               # an adult is let through when no minimum age is given, a child must ask
+oldest_minimum: 60      # a minimum age above this is a typing mistake and is treated as missing
+
+# Travel groups used for the study. They are made up, to stand for common kinds of booking.
+# Each person is [age, weight in kg] or [age, weight in kg, expecting].
+groups:
+  couple: {name: "Couple", people: [[28, 72], [27, 58]]}
+  toddler: {name: "Family with a 5-year-old", people: [[35, 78], [33, 62], [5, 18]]}
+  ten: {name: "Family with a 10-year-old", people: [[40, 79], [38, 65], [10, 32]]}
+  teens: {name: "Parent and two teenagers", people: [[44, 74], [14, 50], [16, 58]]}
+  expecting: {name: "Couple, one expecting", people: [[31, 76], [30, 66, expecting]]}
+  heavier: {name: "Friends, one at 115 kg", people: [[26, 70], [27, 115]]}
+
+few: 3                  # a destination is a gap for a group when fewer tours than this are sure to take them
+
+# Choosing tours to feature
+feature:
+  slots: 10
+  rating: 4.5           # lowest rating allowed
+  reviews: 100          # fewest reviews allowed
+  per_place: 1          # most tours from one destination
+  per_activity: 2       # most tours of one activity
+  enough: 5             # different activities each group should be able to do. More than this adds nothing
