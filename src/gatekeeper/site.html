@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adventure Gatekeeper</title>
+<meta name="description" content="Fly your travel group between floating adventure islands and see which gates open for them.">
+<style>
+:root{--ink:#12303f;--soft:#4c6875;--paper:#fffaf0;--line:#12303f22;--open:#0b8f7a;--ask:#f2b134;--closed:#d9563f;--sky:#7fd0e6}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--sky);color:var(--ink);font:15px/1.45 "Avenir Next","Trebuchet MS","Segoe UI",system-ui,sans-serif;overflow:hidden}
+canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas#gl:active{cursor:grabbing}
+button,select{font:inherit;color:inherit;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #1565c0;outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+h1,h2,h3,p{margin:0}a{color:#0b5fa5}
+#top{position:fixed;left:22px;top:18px;max-width:330px;pointer-events:none;text-shadow:0 0 10px #ffffffb0}
+#top h1{font-size:31px;line-height:1;letter-spacing:-.02em}
+#top p{margin-top:8px;font-size:15.5px}
+#nav{position:fixed;left:18px;bottom:16px;display:flex;gap:8px;flex-wrap:wrap}
+#nav button{border-color:transparent;box-shadow:0 3px 12px #12303f2e}
+#nav .go,.go{background:var(--ink);color:#fff;font-weight:700}
+#pass{position:fixed;right:16px;top:16px;bottom:16px;width:384px;background:var(--paper);border-radius:20px;box-shadow:0 14px 50px #12303f40;display:flex;flex-direction:column;overflow:hidden}
+#who{padding:14px 16px 12px}
+#who .row,.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#who h2,#list h2{font-size:18px}
+#presets{display:flex;gap:6px;overflow-x:auto;margin:8px -16px 6px;padding:2px 16px 6px;scrollbar-width:none}
+#presets button{white-space:nowrap;padding:5px 10px;font-size:13px}
+.person{display:grid;grid-template-columns:24px 1fr 1fr 24px;gap:4px 10px;align-items:center;padding:5px 0;border-top:1px solid var(--line)}
+.person i{width:16px;height:24px;border-radius:8px 8px 5px 5px;justify-self:center}
+.person label{font-size:12.5px;display:block}.person label b{font-variant-numeric:tabular-nums}
+.person input[type=range]{width:100%;margin:2px 0 0;accent-color:var(--ink);height:18px}
+.person .ex{grid-column:2/4;font-size:12.5px;display:flex;gap:6px;align-items:center}
+.person button{padding:0;width:24px;height:24px;border-radius:50%;line-height:1}
+#place{width:100%;margin-top:4px}
+#tally{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;color:#fff}
+#tally div{padding:8px 4px 9px;font-size:12.5px}#tally b{display:block;font-size:23px;line-height:1.1;font-variant-numeric:tabular-nums}
+#tally div:nth-child(1){background:var(--open)}#tally div:nth-child(2){background:var(--ask);color:var(--ink)}#tally div:nth-child(3){background:#c1422c}
+#list{flex:1;min-height:0;overflow:auto;padding:12px 16px 16px;scrollbar-width:thin}
+#list ul,.plain{list-style:none;margin:8px 0 0;padding:0}
+#list li{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.35}
+#list li small{display:block;color:var(--soft);font-size:12.5px;margin-top:2px}
+.sign{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-weight:800;font-size:13px;line-height:1;flex:none}
+.sign.open{background:var(--open)}.sign.ask{background:var(--ask);color:var(--ink)}.sign.closed{background:#c1422c}.sign.none{background:#8fa3ac}
+#isles{position:relative;z-index:0}#nav,#pass,#card,#sheet,#top{z-index:1}#sheet{z-index:5}.isle{position:fixed;left:0;top:0;display:flex;gap:6px;align-items:center;padding:3px 10px 3px 4px;border-radius:15px;border:0;background:#fffdf7f2;box-shadow:0 2px 8px #12303f33;font-size:12.5px;white-space:nowrap;font-weight:600;will-change:transform}
+.isle .sign{width:20px;height:20px;font-size:12px}.isle.tiny{padding:3px}.isle.tiny span+span{display:none}
+.isle.on{background:var(--ink);color:#fff}
+#card{position:fixed;left:18px;top:50%;transform:translateY(-50%);width:min(390px,calc(100vw - 450px));min-width:320px;max-height:calc(100vh - 150px);overflow:auto;background:var(--paper);border-radius:20px;box-shadow:0 14px 50px #12303f52;padding:20px}
+#card h2{font-size:22px;line-height:1.15;margin-bottom:8px}
+#card p{margin:7px 0}
+#card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0;padding:10px 12px;background:#fff;border-radius:12px;border:1.5px dashed #12303f40}
+#card dt{color:var(--soft)}#card dd{margin:0;font-weight:700}#card dd.no{font-weight:400;font-style:italic}
+.three{display:grid;gap:7px;margin-top:12px}.three button{display:flex;gap:10px;align-items:center;text-align:left;padding:9px 12px;font-weight:700}
+#dots{display:flex;gap:5px;margin-bottom:10px}#dots i{width:22px;height:6px;border-radius:3px;background:#12303f26}#dots i.now{background:var(--ink)}#dots i.good{background:var(--open)}#dots i.bad{background:var(--closed)}
+#sheet{position:fixed;inset:14px;background:var(--paper);border-radius:22px;overflow:auto;box-shadow:0 20px 80px #12303f80}
+#sheet .in{max-width:960px;margin:0 auto;padding:28px 26px 60px}
+#sheet h2{font-size:32px;line-height:1.1;margin-bottom:10px;letter-spacing:-.01em}#sheet h3{font-size:20px;margin:34px 0 6px}
+#sheet p,#sheet .in>ul li{max-width:68ch;margin-top:6px}
+#shut{position:sticky;top:12px;float:right;margin:12px;z-index:2}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin:22px 0}.big b{display:block;font-size:38px;line-height:1.1;color:var(--open)}
+.bar{display:grid;grid-template-columns:190px 1fr;gap:12px;align-items:center;margin:7px 0}.bar>div{display:flex;gap:2px;height:28px}
+.bar s{display:grid;place-items:center;text-decoration:none;font-size:13px;font-weight:700;color:#fff;border-radius:4px;overflow:hidden;min-width:2px}
+.key{display:flex;gap:18px;margin:10px 0;font-size:14px;flex-wrap:wrap}.key>span{display:flex;gap:6px;align-items:center}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}.two li{padding:6px 0;border-top:1px solid var(--line);font-size:14px}.two li small{color:var(--soft)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin-top:8px}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+pre{background:#12303f;color:#eaf6f8;border-radius:12px;padding:14px;overflow:auto;font-size:12.5px;line-height:1.45}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;z-index:9;max-width:260px}
+#grip{display:none}
+[hidden]{display:none!important}
+@media(max-width:820px){
+ #top{left:14px;top:10px;right:14px;max-width:none}#top h1{font-size:21px}#top p{display:none}
+ #nav{left:10px;right:10px;top:42px;bottom:auto;gap:5px;flex-wrap:nowrap}#nav button{padding:5px 9px;font-size:12.5px;white-space:nowrap}
+ #pass{left:0;right:0;bottom:0;top:auto;width:auto;height:46dvh;border-radius:20px 20px 0 0;overflow:auto;display:block}
+ #tally{position:sticky;top:0;z-index:2}#list{overflow:visible}#who{padding-top:10px}
+ #card{left:10px;right:10px;bottom:10px;top:auto;transform:none;width:auto;max-height:56dvh;padding:15px 16px}#card h2{font-size:19px}.three button{padding:7px 10px}
+ #sheet{inset:0;border-radius:0}#sheet .in{padding:22px 16px 50px}.bar{grid-template-columns:1fr;gap:2px}
+}
+</style>
+</head>
+<body>
+<canvas id="gl" tabindex="0" aria-label="Floating adventure islands. Arrow keys turn the view, plus and minus move closer or further."></canvas>
+<header id="top"><h1>Adventure Gatekeeper</h1><p>Choose who is travelling. Every gate opens or shuts by the real limits on real tours.</p></header>
+<div id="isles"></div>
+<nav id="nav" aria-label="Main"><button id="play" class="go">Play gatekeeper</button><button id="all" hidden>All islands</button><button id="openResults">Results</button><button id="openHow">How it works</button></nav>
+<section id="pass" aria-label="Your group">
+ <div id="who"><div class="row"><h2>Your group</h2><button id="add">Add a person</button></div><div id="presets" role="group" aria-label="Ready-made groups"></div><div id="people"></div>
+ <select id="place" aria-label="Destination"></select></div>
+ <div id="tally" role="status"><div><b></b>let you in</div><div><b></b>ask first</div><div><b></b>turn you away</div></div>
+ <div id="list"></div>
+</section>
+<section id="card" role="dialog" aria-label="Gatekeeper game" tabindex="-1" hidden></section>
+<section id="sheet" role="dialog" aria-modal="true" aria-label="Results" tabindex="-1" hidden></section>
+<div id="tip" hidden></div>
+<script>
+const D=/*DATA*/null;
+"use strict";
+const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const calm=matchMedia("(prefers-reduced-motion: reduce)"),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,phone=()=>innerWidth<=820,num=n=>n.toLocaleString("en-IN");
+const NAMES={atv:"Quad bikes",boat:"Boat trips",buggy:"Dune buggies",bungee:"Bungee",canyoning:"Canyoning",cave:"Caves","dog-sledding":"Dog sledding",dolphins:"Dolphins",helicopter:"Helicopters",horseback:"Horse riding","hot-air-balloon":"Hot-air balloons","jet-ski":"Jet skis",kayaking:"Kayaking",paragliding:"Paragliding",parasailing:"Parasailing",rafting:"Rafting",scuba:"Scuba diving",segway:"Segways",skydiving:"Skydiving",snorkeling:"Snorkelling",snowmobile:"Snowmobiles",submarine:"Submarines",surfing:"Surfing","whale-watching":"Whale watching",zipline:"Ziplines"};
+const MARK={open:"✓",ask:"?",closed:"✕",none:"–"},WEAR=["#e4572e","#2878b8","#f2b134","#7a4fa3","#1f9e78"];
+// ---------- the gate: the same rules as gate.py ----------
+const heavy=new Set(D.matters.map(k=>D.kinds.indexOf(k)));
+function answer(t,g){const no=new Set,q=new Set;for(const p of g){if(!t[3]){if(p.age<D.adult)q.add("age")}else if(p.age<t[3])no.add("age");
+ if(!t[4]){if(p.kg>D.light&&heavy.has(t[2]))q.add("weight")}else if(p.kg>t[4])no.add("weight");if(p.ex&&t[5]!==2)(t[5]?no:q).add("expecting")}
+ return no.size?["closed",[...no].sort()]:q.size?["ask",[...q].sort()]:["open",[]]}
+const WHY={closed:{age:"someone is too young",weight:"someone is over the weight limit",expecting:"not for anyone expecting"},ask:{age:"no minimum age given",weight:"no weight limit given",expecting:"does not say about expecting"}};
+const because=(s,w)=>{const x=w.map(k=>WHY[s][k]).join(", ");return x[0].toUpperCase()+x.slice(1)};
+const facts=t=>[t[3]?`Ages ${t[3]} and up`:"Age not given",t[4]?`up to ${t[4]} kg`:"weight not given",["expecting not mentioned","not if expecting","fine if expecting"][t[5]]].join(", ");
+const S={people:[],place:-1,sel:-1,game:null,states:[],tally:{open:0,ask:0,closed:0}};
+const fromGroup=k=>D.groups[k].people.map(p=>({age:p[0],kg:p[1],ex:p.length>2}));
+// ---------- the pass ----------
+const presets=Object.keys(D.groups).map(k=>{const b=el("button","",D.groups[k].name);b.onclick=()=>{S.people=fromGroup(k);S.preset=k;people();refresh()};$("#presets").append(b);return[k,b]});
+{const s=$("#place"),o=(v,x)=>{const e=el("option","",x);e.value=v;s.append(e)};o(-1,`All ${D.places.length} destinations`);D.places.forEach((p,i)=>o(i,p[1]));s.onchange=()=>{S.place=+s.value;refresh()}}
+function people(){const box=$("#people");box.replaceChildren();S.people.forEach((p,i)=>{const r=el("div","person"),dot=el("i");dot.style.background=WEAR[i];r.append(dot);
+ const slide=(name,key,lo,hi,unit)=>{const l=el("label"),b=el("b","",p[key]),n=el("input");l.append(name+" ",b,unit);Object.assign(n,{type:"range",min:lo,max:hi,value:p[key]});n.setAttribute("aria-label",`Person ${i+1}, ${name.toLowerCase()}`);n.oninput=()=>{p[key]=+n.value;b.textContent=n.value;S.preset=null;ex.hidden=p.age<16;if(p.age<16)p.ex=c.checked=false;refresh()};l.append(n);return l};
+ const ex=el("label","ex"),c=el("input");c.type="checkbox";c.checked=p.ex;c.onchange=()=>{p.ex=c.checked;S.preset=null;refresh()};ex.append(c,"Expecting a baby");ex.hidden=p.age<16;
+ const x=el("button","","✕");x.setAttribute("aria-label",`Remove person ${i+1}`);x.disabled=S.people.length<2;x.onclick=()=>{S.people.splice(i,1);S.preset=null;people();refresh();$("#add").focus()};
+ r.append(slide("Age","age",1,80,""),slide("Weight","kg",10,160," kg"),x,ex);box.append(r)});$("#add").disabled=S.people.length>=5}
+$("#add").onclick=()=>{S.people.push({age:28,kg:68,ex:false});S.preset=null;people();refresh();$("#people").lastChild.querySelector("input").focus()};
+function refresh(){const st=D.kinds.map(()=>({open:0,ask:0,closed:0})),sum={open:0,ask:0,closed:0};S.got=D.tours.map(t=>{if(S.place>=0&&t[1]!==S.place)return null;const a=answer(t,S.people);st[t[2]][a[0]]++;sum[a[0]]++;return a});
+ S.states=st;S.tally=sum;const f=S.sel<0?sum:st[S.sel];["open","ask","closed"].forEach((k,i)=>$("#tally").children[i].firstChild.textContent=num(f[k]));for(const[k,b]of presets)b.setAttribute("aria-pressed",S.preset===k);
+ paint();list();$("#list").scrollTop=0}
+const stateOf=i=>{const s=S.states[i];return s.open?"open":s.ask?"ask":s.closed?"closed":"none"};
+function list(){const box=$("#list"),order={open:0,ask:1,closed:2},rows=[];D.tours.forEach((t,i)=>{if(S.got[i]&&(S.sel<0||t[2]===S.sel))rows.push([t,S.got[i]])});
+ rows.sort((a,b)=>order[a[1][0]]-order[b[1][0]]);const top=rows.slice(0,40),u=el("ul");for(const[t,a]of top){const l=el("li"),d=el("div");const m=el("span","sign "+a[0],MARK[a[0]]);m.title={open:"Lets you in",ask:"Ask first",closed:"Turns you away"}[a[0]];
+  d.append(t[0],el("small","",a[0]==="open"?facts(t):because(...a)),el("small","",`${D.places[t[1]][1]}${t[7]?`, rated ${t[6]} by ${num(t[7])}`:", no reviews yet"}`));l.append(m,d);u.append(l)}
+ const where=S.place<0?"":` in ${D.places[S.place][1]}`;box.replaceChildren(el("h2","",S.sel<0?`Tours for your group${where}`:`${NAMES[D.kinds[S.sel]]}${where}`),rows.length?u:el("p","","No tours of this kind here. Try another destination."));if(rows.length>40)box.append(el("p","",`and ${num(rows.length-40)} more`))}
+// ---------- islands ----------
+const N=D.kinds.length,C=[],GA=2.39996;
+for(let i=0;i<N;i++){const r=5.9*Math.sqrt(i+.35),a=i*GA+.6;C.push([Math.cos(a)*r,Math.sin(i*2.3)*1.5,Math.sin(a)*r])}
+const LAND={atv:"sand",boat:"sea",buggy:"sand",bungee:"rock",canyoning:"rock",cave:"rock","dog-sledding":"snow",dolphins:"sea",helicopter:"grass",horseback:"grass","hot-air-balloon":"grass","jet-ski":"sea",kayaking:"sea",paragliding:"grass",parasailing:"sea",rafting:"river",scuba:"sea",segway:"grass",skydiving:"grass",snorkeling:"sea",snowmobile:"snow",submarine:"sea",surfing:"sea","whale-watching":"sea",zipline:"forest"};
+let seed=5;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x**2.2);
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>{const l=Math.hypot(...a)||1;return a.map(x=>x/l)};
+let M=[],ID=0,AN=0,O=[0,0,0],RY=0,SC=1;
+const at=(x,y,z,ry,sc,f)=>{const k=[O,RY,SC];O=[x,y,z];RY=ry;SC=sc;f();[O,RY,SC]=k},anim=(a,f)=>{const k=AN;AN=a;f();AN=k};
+function put(p,n,c){const s=Math.sin(RY),k=Math.cos(RY),R=v=>[v[0]*k+v[2]*s,v[1],-v[0]*s+v[2]*k],q=R(p),m=R(n);M.push(q[0]*SC+O[0],q[1]*SC+O[1],q[2]*SC+O[2],...m,...c,ID,AN)}
+const tri=(a,b,c,col)=>{const n=norm(cross(sub(b,a),sub(c,a)));put(a,n,col);put(b,n,col);put(c,n,col)},quad=(a,b,c,d,col)=>{tri(a,b,c,col);tri(a,c,d,col)};
+function box(x,y,z,w,h,d,h0,rx=0,rz=0){const c=hex(h0),V=[];for(const sy of[-1,1])for(const[sx,sz]of[[-1,-1],[1,-1],[1,1],[-1,1]]){let p=[sx*w/2,sy*h/2,sz*d/2];p=[p[0]*Math.cos(rz)-p[1]*Math.sin(rz),p[0]*Math.sin(rz)+p[1]*Math.cos(rz),p[2]];p=[p[0],p[1]*Math.cos(rx)-p[2]*Math.sin(rx),p[1]*Math.sin(rx)+p[2]*Math.cos(rx)];V.push([p[0]+x,p[1]+y,p[2]+z])}
+ for(const[a,b,e,f]of[[0,1,2,3],[7,6,5,4],[0,4,5,1],[1,5,6,2],[2,6,7,3],[3,7,4,0]])quad(V[a],V[b],V[e],V[f],c)}
+function cyl(A,B,r0,r1,h0,seg=10,cap=true){const c=hex(h0),d=norm(sub(B,A)),u=norm(cross(d,Math.abs(d[1])>.9?[1,0,0]:[0,1,0])),w=cross(d,u),P=(q,r,t)=>[0,1,2].map(k=>q[k]+(u[k]*Math.cos(t)+w[k]*Math.sin(t))*r),L=Math.hypot(...sub(B,A))||1,sl=(r0-r1)/L;
+ for(let j=0;j<seg;j++){const a=j/seg*6.28319,b=(j+1)/seg*6.28319,n=t=>norm([0,1,2].map(k=>u[k]*Math.cos(t)+w[k]*Math.sin(t)+d[k]*sl)),V=(q,r,t)=>put(P(q,r,t),n(t),c);V(A,r0,a);V(B,r1,b);V(B,r1,a);V(A,r0,a);V(A,r0,b);V(B,r1,b);if(cap){if(r1>.02)tri(B,P(B,r1,a),P(B,r1,b),c);if(r0>.02)tri(A,P(A,r0,b),P(A,r0,a),c)}}}
+function ball(x,y,z,a,b,e,h0,seg=10){const c=typeof h0==="string"?hex(h0):h0,m=Math.max(4,seg*.6|0),P=(i,j)=>{const t=-1.5708+i/m*3.14159,p=j/seg*6.28319;return[Math.cos(t)*Math.cos(p),Math.sin(t),Math.cos(t)*Math.sin(p)]},V=q=>put([x+q[0]*a,y+q[1]*b,z+q[2]*e],norm([q[0]/a,q[1]/b,q[2]/e]),c);
+ for(let i=0;i<m;i++)for(let j=0;j<seg;j++){const p=P(i,j),q=P(i+1,j),r=P(i+1,j+1),s=P(i,j+1);V(p);V(q);V(r);V(p);V(r);V(s)}}
+const guy=(x,y,z,c,s=1)=>{cyl([x,y,z],[x,y+.42*s,z],.13*s,.1*s,c,8);ball(x,y+.55*s,z,.12*s,.13*s,.12*s,"#c98d62",8)};
+function palm(x,z,s=1){let p=[x,0,z];for(let i=0;i<5;i++){const q=[p[0]+.07*i*s,p[1]+.36*s,p[2]];cyl(p,q,.09*s,.075*s,"#9a6b3f",7,false);p=q}for(let i=0;i<7;i++){const a=i*.9,m=[p[0]+Math.cos(a)*.55*s,p[1]+.16*s,p[2]+Math.sin(a)*.55*s],e=[p[0]+Math.cos(a)*1.05*s,p[1]-.25*s,p[2]+Math.sin(a)*1.05*s],w=[-Math.sin(a)*.17*s,0,Math.cos(a)*.17*s],g=hex(i%2?"#2f9e57":"#3db565");quad(p,sub(m,w),m,p,g);quad(p,m,add(m,w),p,g);tri(sub(m,w),e,m,g);tri(m,e,add(m,w),g)}}
+function pine(x,z,s=1,snow){cyl([x,0,z],[x,.4*s,z],.09*s,.08*s,"#7a5232",6);for(let i=0;i<3;i++)cyl([x,(.3+i*.42)*s,z],[x,(1+i*.42)*s,z],(.55-i*.13)*s,.01,snow?["#5f9d92","#9fcbc4","#f4fbff"][i]:["#1e7a4c","#27905a","#33a567"][i],7)}
+const rock=(x,y,z,s,c="#8c8f98")=>ball(x,y,z,s,s*.8,s*.9,c,5);
+function island(kind){const L=LAND[kind],sea=L==="sea"||L==="river",top=hex({sea:"#f3dca2",sand:"#eec98a",grass:"#86c65a",forest:"#5fae54",rock:"#b9a58c",snow:"#f5fbff",river:"#86c65a"}[L]),lip=hex({sea:"#e3bd76",sand:"#d8a45c",grass:"#5d9f42",forest:"#3f8a40",rock:"#9a8468",snow:"#cfe4ef",river:"#5d9f42"}[L]),seg=22;
+ const R=Array.from({length:seg},()=>3.25+rnd()*.45),ring=(k,y,j)=>{const a=j%seg/seg*6.28319;return[Math.cos(a)*R[j%seg]*k,y,Math.sin(a)*R[j%seg]*k]};
+ const lay=[[1,0],[1.02,-.3],[.9,-.75],[.72,-1.7],[.46,-3],[.2,-4.4],[.02,-5.4]],col=[lip,...["#a9805c","#8f6a4d","#7a5a45","#69503f","#5b463a"].map(hex)];
+ for(let j=0;j<seg;j++){tri([0,0,0],ring(1,0,j+1),ring(1,0,j),top);for(let i=0;i<lay.length-1;i++){const w=(n,l)=>i>0||l?1+.16*Math.sin(n*3.7+l*2.1+ID):1,q=(l,n)=>ring(lay[l][0]*(l>1?w(n%seg,l):1),lay[l][1],n);quad(q(i,j),q(i,j+1),q(i+1,j+1),q(i+1,j),col[i].map(c=>c*(.88+.24*rnd())))}}
+ if(sea)anim(5,()=>{const c=hex("#2bb3c8"),r=2.45;for(let j=0;j<28;j++){const P=t=>[Math.cos(t)*r*(1+.05*Math.sin(t*5)),.04,-.75+Math.sin(t)*r*.92];tri([0,.04,-.75],P((j+1)/28*6.28319),P(j/28*6.28319),c)}});
+ if(sea||kind==="canyoning"){const x=-1.4,z0=L==="rock"?-2.6:-2.2,w=.55,zb=-3.45;anim(6,()=>{const c=hex("#bff0f6");quad([x-w,.05,z0],[x+w,.05,z0],[x+w,.05,zb],[x-w,.05,zb],c);for(let i=0;i<8;i++){const y=.05-i*.8,z=zb-.28*Math.sqrt(i),y1=y-.8,z1=zb-.28*Math.sqrt(i+1);quad([x-w,y,z],[x+w,y,z],[x+w,y1,z1],[x-w,y1,z1],c);quad([x+w,y,z],[x-w,y,z],[x-w,y1,z1],[x+w,y1,z1],c)}})}
+ const pal={sea:()=>{palm(-2.7,1.2,.95);palm(2.75,.7,.8)},sand:()=>{palm(-2.5,-1.4,1);rock(2.4,.15,-1.7,.45,"#c98f55");rock(2.75,.1,-1.1,.25,"#c98f55")},grass:()=>{pine(-2.5,-1.5,.8);pine(-2.75,-.7,.6);pine(2.6,-1.5,.7);rock(2.6,.05,.4,.2)},forest:()=>{for(const[x,z,s]of[[-2.6,-1.6,1.1],[-2.8,-.6,.8],[2.7,-1.5,1],[2.8,-.5,.8],[.4,-2.7,1.1],[-1.2,-2.7,.9],[1.7,-2.5,.8]])pine(x,z,s)},rock:()=>{rock(-2.6,.1,.6,.35,"#a18a6c");rock(2.7,.1,.5,.3,"#a18a6c")},snow:()=>{for(const[x,z,s]of[[-2.6,-1.4,1],[2.7,-1.3,.9],[-2.2,-2.2,.7],[1.9,-2.3,.7]])pine(x,z,s,1)},river:()=>{pine(-2.8,.6,.7);pine(2.8,.4,.8);rock(-2.5,.1,-.2,.3);rock(2.3,.1,-1,.35)}};pal[L]();
+ // the gate: two posts, a coloured sign and two swinging arms
+ for(const s of[-1,1])cyl([s*.95,0,1.85],[s*.95,1.5,1.85],.09,.08,"#fff4dc",8);quad([-.5,.012,3.05],[.5,.012,3.05],[.5,.012,.9],[-.5,.012,.9],hex("#e9d3ad"));
+ anim(9,()=>{box(0,1.62,1.85,2.25,.36,.16,"#ffffff");for(const s of[-1,1])ball(s*.95,1.95,1.85,.13,.13,.13,"#ffffff",8)});
+ anim(7,()=>{for(const y of[.35,.62,.89])box(-.48,y,1.85,.86,.1,.07,"#ffffff");box(-.12,.62,1.85,.1,.72,.08,"#ffffff")});anim(8,()=>{for(const y of[.35,.62,.89])box(.48,y,1.85,.86,.1,.07,"#ffffff");box(.12,.62,1.85,.1,.72,.08,"#ffffff")})}
+// ---------- one small model for each activity ----------
+const wheel=(x,y,z,r,w=.2)=>{cyl([x-w/2,y,z],[x+w/2,y,z],r,r,"#26323a",12);cyl([x-w/2-.01,y,z],[x+w/2+.01,y,z],r*.45,r*.45,"#d5dde0",8)};
+const rotor=(y,r)=>{box(0,y,0,r*2,.03,.14,"#38464e");box(0,y,0,.14,.03,r*2,"#38464e")};
+const dog=(x,z,c)=>{box(x,.3,z,.16,.18,.42,c);ball(x,.46,z+.26,.1,.1,.13,c,6);for(const a of[-.05,.05])for(const b of[-.14,.14])cyl([x+a,0,z+b],[x+a,.24,z+b],.03,.03,c,5)};
+function arc(y,w,cols,thick=.09){const n=cols.length;for(let i=0;i<n;i++){const p=t=>{const a=(t-.5)*2.1;return[Math.sin(a)*w,y+Math.cos(a)*w*.55]},[x0,y0]=p(i/n),[x1,y1]=p((i+1)/n),c=hex(cols[i]);for(const[k,s]of[[0,1],[thick,-1]]){const v=[[x0,y0+k,-.38],[x1,y1+k,-.38],[x1,y1+k,.38],[x0,y0+k,.38]];s>0?quad(...v,c):quad(v[3],v[2],v[1],v[0],c)}quad([x0,y0,.38],[x1,y1,.38],[x1,y1+thick,.38],[x0,y0+thick,.38],c);quad([x1,y1,-.38],[x0,y0,-.38],[x0,y0+thick,-.38],[x1,y1+thick,-.38],c);if(i%2)cyl([x0,y0,0],[0,y-w*.62,0],.012,.012,"#4c5b62",4,false)}}
+const envelope=(y,r,cols)=>{const pr=[[.12,-1.15],[.45,-.75],[.82,-.25],[1,.25],[.95,.62],[.7,.95],[.36,1.12],[.02,1.18]],seg=16;for(let i=0;i<pr.length-1;i++)for(let j=0;j<seg;j++){const V=(k,t)=>[Math.cos(t)*pr[k][0]*r,y+pr[k][1]*r,Math.sin(t)*pr[k][0]*r],a=j/seg*6.28319,b=(j+1)/seg*6.28319,c=hex(cols[j%cols.length]),n=t=>norm([Math.cos(t),(pr[i][0]-pr[i+1][0])/(pr[i+1][1]-pr[i][1]),Math.sin(t)]);put(V(i,a),n(a),c);put(V(i+1,a),n(a),c);put(V(i+1,b),n(b),c);put(V(i,a),n(a),c);put(V(i+1,b),n(b),c);put(V(i,b),n(b),c)}};
+const hull=(w,l,h,c,y=0)=>{const q=hex(c),f=[0,y+h*1.15,l*.62],T=[[-w/2,y+h,-l/2],[w/2,y+h,-l/2],[w/2,y+h,l*.2],f,[-w/2,y+h,l*.2]],B=[[-w/3,y,-l/2.2],[w/3,y,-l/2.2],[w/3,y,l*.15],[0,y,l*.45],[-w/3,y,l*.15]];for(let i=0;i<5;i++){const j=(i+1)%5;quad(T[j],T[i],B[i],B[j],q)}for(let i=1;i<4;i++)tri(T[0],T[i+1],T[i],hex("#f1dcb8"))};
+const RIDE={
+ boat(){anim(1,()=>at(.1,.02,-.9,.5,1.15,()=>{hull(.95,2.3,.42,"#ffffff");box(0,.3,-.2,1,.07,1.2,"#e4572e");cyl([0,.4,0],[0,2.7,0],.045,.03,"#8a5b34",6);const c=hex("#fffdf4"),r=hex("#e4572e");for(const s of[1,-1]){const v=[[0,.65,-.1],[0,2.6,-.05],[0,.65,-1.15]],w=[[0,.65,.1],[0,2.5,.05],[0,.6,1.2]];s>0?(tri(...v,c),tri(...w,r)):(tri(v[2],v[1],v[0],c),tri(w[2],w[1],w[0],r))}guy(.2,.42,-.75,"#2878b8")}))},
+ snorkeling(){for(const[x,z,c]of[[-.7,-.5,"#f2b134"],[.8,-1.2,"#e4572e"]])anim(1,()=>at(x,0,z,x,1.15,()=>{ball(0,.1,0,.2,.18,.42,c,8);ball(0,.18,.45,.17,.17,.17,"#c98d62",8);box(0,.2,.6,.28,.13,.08,"#17405c");cyl([.17,.15,.45],[.17,.62,.38],.03,.03,"#e4572e",6);for(const s of[-1,1])box(s*.14,.1,-.62,.16,.05,.42,"#17405c")}));for(const[x,z,c]of[[-1.6,-1.6,"#ff7d8c"],[1.6,-.2,"#ff9f5a"],[.1,-2.2,"#c980d8"]]){for(let i=0;i<5;i++)cyl([x,0,z],[x+Math.cos(i*1.3)*.25,.32+.1*(i%2),z+Math.sin(i*1.3)*.25],.05,.07,c,6)}},
+ atv(){const q=(x,z,r,c)=>at(x,0,z,r,1.1,()=>{for(const a of[-.42,.42])for(const b of[-.45,.45])wheel(a,.25,b,.25,.22);box(0,.45,0,.5,.2,1.1,c);box(0,.62,-.2,.32,.14,.5,"#26323a");cyl([0,.5,.35],[0,.85,.22],.04,.04,"#26323a",6);box(0,.86,.2,.62,.05,.05,"#26323a");guy(0,.68,-.15,"#2878b8")});q(-.8,-.6,.5,"#e4572e");q(.95,-1.3,-.4,"#f2b134");for(const x of[-.2,1.9])ball(x,-.1,-2.2,.9,.55,.6,"#e2b26c",8)},
+ horseback(){const h=(x,z,r,c)=>at(x,0,z,r,1.1,()=>{for(const a of[-.14,.14])for(const b of[-.38,.38])cyl([a,0,b],[a,.7,b],.06,.08,c,6);ball(0,.9,0,.25,.27,.58,c,9);cyl([0,.98,.42],[0,1.42,.72],.15,.1,c,7);ball(0,1.46,.85,.1,.11,.24,c,7);box(0,1.32,.55,.05,.4,.2,"#3a2a20",-.6);cyl([0,.95,-.55],[0,.5,-.75],.05,.09,"#3a2a20",6);box(0,1.14,-.02,.36,.08,.4,"#a33b2a");guy(0,1.15,-.02,"#7a4fa3",1.05)});h(-.7,-.7,.7,"#8a5b34");h(1,-1.5,-.5,"#e8dcc6");for(let i=0;i<9;i++){const a=2.6+i*.5;cyl([Math.cos(a)*2.9,0,Math.sin(a)*2.7-.2],[Math.cos(a)*2.9,.5,Math.sin(a)*2.7-.2],.05,.05,"#fff4dc",5)}},
+ scuba(){anim(1,()=>{at(-.6,0,-.8,.6,1.2,()=>{ball(0,.22,0,.24,.22,.5,"#26323a",8);ball(0,.36,.5,.17,.17,.17,"#26323a",8);box(0,.4,.65,.26,.13,.06,"#8fe3f2");for(const s of[-.12,.12])cyl([s,.42,-.35],[s,.42,.25],.1,.1,"#f2b134",8)});cyl([1,-.1,-1.4],[1,1.1,-1.4],.03,.03,"#26323a",5);box(1.3,.92,-1.4,.6,.4,.03,"#e4572e");box(1.3,.92,-1.4,.62,.08,.04,"#ffffff",0,-.58);ball(1,.05,-1.4,.28,.2,.28,"#e4572e",9)});ball(-1.6,-.05,-1.9,.3,.25,.25,"#ff7d8c",6);ball(1.7,0,-.1,.25,.2,.22,"#ff9f5a",6)},
+ cave(){for(const[x,y,z,s,c]of[[-1.2,.5,-1.7,1.2,"#8d7f76"],[1.2,.45,-1.7,1.15,"#998a7f"],[0,1.45,-1.8,1.25,"#83766e"],[-1.9,.1,-1,.6,"#998a7f"],[1.9,.1,-1,.6,"#8d7f76"]])ball(x,y,z,s,s*.9,s*.8,c,7);ball(0,.45,-1.02,.72,.95,.35,"#15191f",10);for(const[x,h]of[[-.35,.5],[.02,.35],[.36,.55]])cyl([x,1.3,-.72],[x,1.3-h,-.72],.09,.01,"#b5a598",6);for(const s of[-1,1]){cyl([s*1.05,0,-.45],[s*1.05,.8,-.45],.04,.04,"#5b4030",5);ball(s*1.05,.95,-.45,.13,.17,.13,"#ffc24d",7)}guy(.25,0,-.25,"#e4572e")},
+ kayaking(){const k=(x,z,r,c)=>anim(1,()=>at(x,.02,z,r,1.1,()=>{ball(0,.14,0,.27,.16,1.15,c,10);ball(0,.24,0,.17,.1,.35,"#26323a",8);guy(0,.2,-.05,"#1f9e78");cyl([-.75,.75,.2],[.75,.45,.2],.025,.025,"#8a5b34",5);box(-.85,.8,.2,.3,.03,.16,"#ffffff",0,-.2);box(.85,.42,.2,.3,.03,.16,"#ffffff",0,-.2)}));k(-.7,-.7,.9,"#f2b134");k(.8,-1.6,.5,"#e4572e")},
+ "jet-ski"(){anim(1,()=>at(-.1,.02,-.9,.8,1.35,()=>{hull(.6,1.5,.32,"#e4572e");box(0,.45,-.2,.3,.2,.75,"#26323a");box(0,.52,.25,.36,.26,.3,"#ffffff",-.4);box(0,.72,.16,.6,.05,.05,"#26323a");guy(0,.5,-.2,"#f2b134");for(let i=0;i<6;i++)ball((i%3-1)*.2,.12+.08*(i%2),-.95-.16*i,.13,.13,.13,"#ffffff",6)}))},
+ zipline(){for(const[x,z,h]of[[-1.9,-1.5,2.7],[1.9,-1.9,2.1]]){for(const a of[-.25,.25])for(const b of[-.25,.25])cyl([x+a*1.3,0,z+b*1.3],[x+a,h,z+b],.05,.05,"#8a5b34",5);box(x,h,z,.85,.08,.85,"#b07a48");cyl([x,h,z],[x,h+.7,z],.06,.06,"#8a5b34",5)}cyl([-1.9,3.3,-1.5],[1.9,2.7,-1.9],.025,.025,"#26323a",4,false);anim(1,()=>{cyl([0,2.95,-1.7],[0,2.4,-1.7],.02,.02,"#26323a",4);guy(0,1.85,-1.7,"#e4572e",1.1);ball(0,2.5,-1.7,.16,.12,.16,"#f2b134",8)})},
+ buggy(){at(0,0,-1,.5,1.35,()=>{for(const a of[-.55,.55])for(const b of[-.6,.6])wheel(a,.3,b,.31,.28);box(0,.42,0,.75,.16,1.5,"#1f9e78");box(0,.58,.55,.6,.2,.4,"#1f9e78");for(const a of[-.36,.36]){cyl([a,.5,.35],[a*.8,1.2,.1],.04,.04,"#26323a",5);cyl([a*.8,1.2,.1],[a*.8,1.2,-.45],.04,.04,"#26323a",5);cyl([a*.8,1.2,-.45],[a,.5,-.7],.04,.04,"#26323a",5)}box(0,1.22,-.18,.62,.04,.6,"#f2b134");guy(-.17,.5,-.1,"#e4572e",.9);guy(.17,.5,-.1,"#2878b8",.9)});ball(1.8,-.15,-2,1,.6,.6,"#e2b26c",8);ball(-1.7,-.15,-2.2,.8,.5,.5,"#e2b26c",8)},
+ "whale-watching"(){anim(1,()=>{at(.1,0,-1,.3,1.25,()=>{ball(0,.1,.1,.6,.42,1.1,"#35586e",12);cyl([0,.15,-.8],[0,.95,-1.35],.3,.09,"#35586e",9);for(const s of[-1,1])ball(s*.34,1.05,-1.42,.38,.08,.2,"#35586e",8);ball(.42,.22,.75,.05,.05,.05,"#ffffff",5);for(let i=0;i<9;i++)ball(Math.cos(i*2)*.05*i,.6+i*.13,.35+Math.sin(i*2)*.05*i,.07+.01*i,.09,.07+.01*i,"#eafcff",6)});})},
+ paragliding(){ball(0,-.4,-1.7,1.9,1.5,1.2,"#75b84c",12);anim(2,()=>at(0,2.1,-1.6,1.57,1.1,()=>{arc(1.3,1.25,["#e4572e","#f2b134","#e4572e","#fffdf4","#e4572e","#f2b134","#e4572e","#fffdf4"]);guy(0,.05,0,"#2878b8")}))},
+ helicopter(){cyl([0,0,-.9],[0,.07,-.9],1.35,1.35,"#5d6d76",20);box(-.25,.08,-.9,.14,.02,.9,"#ffffff");box(.25,.08,-.9,.14,.02,.9,"#ffffff");box(0,.08,-.9,.5,.02,.14,"#ffffff");anim(2,()=>at(0,2.4,-1.5,1.57,1.1,()=>{ball(0,.4,.1,.42,.42,.65,"#e4572e",12);ball(0,.45,.42,.34,.33,.42,"#8fe3f2",10);cyl([0,.5,-.4],[0,.62,-1.5],.14,.05,"#e4572e",7);box(0,.8,-1.5,.05,.45,.25,"#fff4dc");cyl([0,.8,.05],[0,1,.05],.05,.05,"#26323a",5);rotor(1,1.25);for(const s of[-.32,.32]){cyl([s,-.15,-.4],[s,-.15,.65],.035,.035,"#26323a",5);cyl([s,-.15,.1],[s*.6,.15,.1],.03,.03,"#26323a",4)}}))},
+ rafting(){anim(1,()=>at(0,.05,-.9,.6,1.25,()=>{for(const s of[-.42,.42])cyl([s,.18,-.75],[s,.18,.75],.19,.19,"#f2b134",10);for(const z of[-.8,.8])cyl([-.42,.2,z],[.42,.2,z],.19,.19,"#f2b134",10);box(0,.1,0,.8,.06,1.5,"#26323a");for(const[x,z,c]of[[-.35,.4,"#e4572e"],[.35,.4,"#2878b8"],[-.35,-.35,"#1f9e78"],[.35,-.35,"#7a4fa3"]]){guy(x,.3,z,c,.95);ball(x,.86,z,.14,.09,.14,"#ffffff",7)}}));for(const[x,z]of[[1.5,-1.5],[-1.6,-.2],[1.3,.2],[-.9,-2]]){rock(x,.08,z,.32);ball(x,.06,z+.3,.35,.06,.12,"#ffffff",7)}},
+ surfing(){const w=hex("#38c0d4"),f=hex("#ffffff");for(let i=0;i<10;i++){const x0=-1.7+i*.34,x1=x0+.34,H=t=>1.25*Math.sin(clamp((t+1.9)/3.8,0,1)*3.14159),p=[[-2,0],[-1.7,.6],[-1.4,.92],[-1,1],[-.8,.82]];for(let k=0;k<4;k++){const q=(x,j)=>[x,.04+p[j][1]*H(x),p[j][0]],c=k>1?f:w;quad(q(x0,k),q(x1,k),q(x1,k+1),q(x0,k+1),c);quad(q(x1,k),q(x0,k),q(x0,k+1),q(x1,k+1),c)}}anim(1,()=>at(.1,.2,-.75,1.1,1.2,()=>{ball(0,.08,0,.2,.05,.8,"#fff4dc",10);box(0,.13,0,.04,.02,1.3,"#e4572e");guy(0,.13,0,"#f2b134")}))},
+ dolphins(){[[-.7,-.7],[.7,-1.3],[-.1,-2]].forEach(([x,z],i)=>anim(3+i*.1,()=>at(x,0,z,1.2,1.1,()=>{ball(0,.1,0,.2,.22,.68,"#6f9fb8",10);ball(0,.04,.1,.15,.17,.5,"#e8f3f6",8);cyl([0,.1,.6],[0,.06,.95],.09,.05,"#6f9fb8",6);tri([0,.28,.1],[0,.58,-.15],[0,.28,-.22],hex("#5a8aa3"));tri([0,.28,-.22],[0,.58,-.15],[0,.28,.1],hex("#5a8aa3"));ball(0,.1,-.72,.3,.04,.14,"#5a8aa3",7)})))},
+ parasailing(){anim(1,()=>at(-.6,.02,-.7,.6,1,()=>{hull(.7,1.6,.36,"#e4572e");guy(0,.3,-.1,"#2878b8")}));anim(1,()=>{cyl([-.6,.5,-.7],[1,2.3,-1.7],.018,.018,"#4c5b62",4,false);at(1,2.3,-1.7,.4,1,()=>{arc(1.05,.95,["#7a4fa3","#fffdf4","#7a4fa3","#f2b134","#7a4fa3","#fffdf4","#7a4fa3","#f2b134"],.12);guy(0,.05,0,"#e4572e",.9)})})},
+ "hot-air-balloon"(){anim(1,()=>{at(-.1,1.9,-1.3,0,1,()=>{envelope(1.1,1.15,["#1f9e78","#fffdf4"]);box(0,-.75,0,.45,.35,.45,"#a8743f");for(const a of[-.2,.2])for(const b of[-.2,.2])cyl([a,-.6,b],[a*.8,-.2,b*.8],.015,.015,"#4c5b62",4)});cyl([-.1,1,-1.3],[-.1,0,-1.3],.015,.015,"#8a5b34",4)});at(1.7,.1,-1.2,.3,.45,()=>{envelope(1.2,1.1,["#f2b134","#e4572e"]);box(0,-.05,0,.5,.35,.5,"#a8743f")})},
+ canyoning(){for(const[x,y,z,w,h,d,c]of[[-1.9,1.1,-1.9,1,2.2,1.3,"#b5764c"],[-.4,1.4,-2.3,1.1,2.8,1,"#a3663f"],[1.1,1.7,-1.9,1.6,3.4,1.4,"#b5764c"],[2,.8,-1.1,.8,1.6,.9,"#a3663f"]])box(x,y,z,w,h,d,c);for(const[y,c]of[[.7,"#cf9468"],[1.5,"#8d5636"],[2.3,"#cf9468"]])box(1.1,y,-1.9,1.63,.12,1.43,c);anim(6,()=>quad([-.75,.03,-1.75],[.0,.03,-1.75],[.0,2.8,-1.78],[-.75,2.8,-1.78],hex("#bff0f6")));anim(5,()=>{const c=hex("#2bb3c8");for(let j=0;j<16;j++){const P=t=>[-.4+Math.cos(t)*.95,.03,-1.1+Math.sin(t)*.7];tri([-.4,.03,-1.1],P((j+1)/16*6.283),P(j/16*6.283),c)}});cyl([1,3.4,-1.18],[1,.2,-1.1],.018,.018,"#26323a",4,false);anim(1,()=>{guy(1,1.7,-.98,"#f2b134",1.1);ball(1,2.38,-.98,.16,.1,.16,"#e4572e",7)})},
+ submarine(){anim(1,()=>at(0,.05,-.95,1,1.15,()=>{ball(0,.35,0,.55,.52,1.2,"#f2b134",14);cyl([0,.7,.1],[0,1.15,.1],.3,.27,"#f2b134",10);cyl([.05,1.1,.1],[.05,1.6,.1],.045,.045,"#26323a",6);box(.05,1.62,.18,.09,.09,.25,"#26323a");for(const z of[-.45,.05,.55])for(const s of[-1,1])ball(s*.49,.42,z,.1,.17,.17,"#8fe3f2",8);box(0,.4,-1.2,.9,.06,.25,"#e4572e");box(0,.4,-1.2,.06,.9,.25,"#e4572e")}))},
+ snowmobile(){const q=(x,z,r,c)=>at(x,0,z,r,1.2,()=>{box(0,.18,-.25,.42,.26,.95,"#26323a");box(0,.42,.1,.5,.26,.85,c);box(0,.58,.42,.46,.2,.35,c,-.3);box(0,.78,.42,.4,.24,.03,"#8fe3f2",-.4);for(const s of[-.32,.32])box(s,.05,.55,.12,.05,.85,"#ffffff");box(0,.6,-.2,.3,.12,.55,"#26323a");guy(0,.62,-.15,"#17405c")});q(-.7,-.7,.6,"#e4572e");q(.9,-1.5,.3,"#2878b8");ball(1.4,-.2,-2.5,1.2,.7,.6,"#ffffff",8)},
+ "dog-sledding"(){at(-.2,0,-1,.7,1.15,()=>{for(const s of[-.2,.2])cyl([s,.08,-1.3],[s,.1,-.1],.035,.035,"#8a5b34",5);box(0,.25,-.65,.42,.08,.9,"#b07a48");box(0,.45,-.35,.38,.3,.35,"#e4572e");for(const s of[-.18,.18])cyl([s,.2,-1.1],[s,.8,-1.25],.03,.03,"#8a5b34",5);guy(0,.15,-1.35,"#2878b8",1.15);dog(-.18,.5,"#8d99a1");dog(.18,.5,"#f0e6d6");dog(-.18,1.2,"#4f5a61");dog(.18,1.2,"#8d99a1");cyl([0,.3,-.2],[0,.35,1.2],.015,.015,"#e4572e",4)})},
+ skydiving(){anim(2,()=>at(0,3.2,-1.4,1.57,.9,()=>{ball(0,0,0,.26,.26,1,"#ffffff",10);box(0,.1,.15,2.6,.06,.45,"#e4572e");box(0,.35,-.9,.05,.5,.3,"#e4572e");box(0,.1,-.9,.9,.05,.25,"#e4572e");box(0,0,1.02,.7,.08,.04,"#26323a")}));anim(1,()=>at(.4,1.1,-1.3,.3,1,()=>{arc(1.05,.85,["#1f9e78","#f2b134","#1f9e78","#f2b134","#1f9e78","#f2b134"]);guy(0,.1,0,"#e4572e",.9)}));cyl([-.8,.015,-1.3],[-.8,.03,-1.3],.7,.7,"#ffffff",18);cyl([-.8,.02,-1.3],[-.8,.045,-1.3],.35,.35,"#e4572e",16)},
+ segway(){cyl([0,.0,-1],[0,.025,-1],1.9,1.9,"#d9d3c7",24);for(const[x,z,r,c]of[[-.8,-.6,.4,"#e4572e"],[.1,-1.2,.3,"#2878b8"],[1,-1.7,.2,"#1f9e78"]])at(x,.02,z,r,1.15,()=>{for(const s of[-.26,.26])wheel(s,.2,0,.2,.08);box(0,.22,0,.44,.07,.3,"#26323a");cyl([0,.25,.13],[0,1,.22],.03,.03,"#26323a",5);box(0,1,.22,.42,.04,.04,"#26323a");guy(0,.26,0,c,1.15)})},
+ bungee(){for(const s of[-1,1]){for(const z of[-1.7,-.9])cyl([s*1.7,0,z],[s*1.25,3.6,-1.3],.09,.07,"#8a5b34",6);for(const y of[1.2,2.4])box(s*(1.7-.125*y),y,-1.3,.12,.1,.7,"#b07a48")}box(0,3.62,-1.3,2.9,.12,.7,"#b07a48");box(0,3.72,-.85,.5,.08,.4,"#e4572e");anim(1,()=>cyl([0,3.6,-.7],[0,2,-.7],.03,.03,"#f2b134",5,false));anim(3.5,()=>{ball(0,1.45,-.7,.13,.24,.13,"#2878b8",8);ball(0,1.13,-.7,.12,.12,.12,"#c98d62",8);for(const s of[-1,1])cyl([s*.12,1.35,-.7],[s*.4,1,-.7],.04,.03,"#2878b8",5)});cyl([0,.01,-.8],[0,.03,-.8],.8,.8,"#e4572e",18);cyl([0,.02,-.8],[0,.045,-.8],.5,.5,"#ffffff",18)}};
+D.kinds.forEach((k,i)=>{ID=i;seed=5+i*97;island(k);RIDE[k]()});
+// rope bridges join each island to its nearest neighbour already in the chain, then clouds fill the sky below
+ID=N;AN=0;for(let i=1;i<N;i++){let b=0;for(let j=0;j<i;j++)if(Math.hypot(C[i][0]-C[j][0],C[i][2]-C[j][2])<Math.hypot(C[i][0]-C[b][0],C[i][2]-C[b][2]))b=j;const d=norm([C[b][0]-C[i][0],0,C[b][2]-C[i][2]]),p=[C[i][0]+d[0]*3.2,C[i][1]-.12,C[i][2]+d[2]*3.2],q=[C[b][0]-d[0]*3.2,C[b][1]-.12,C[b][2]-d[2]*3.2],n=12,w=[-d[2]*.35,0,d[0]*.35],P=t=>[mix(p[0],q[0],t),mix(p[1],q[1],t)-Math.sin(t*3.14159)*.7,mix(p[2],q[2],t)],c=hex("#b98550");
+ for(let k=0;k<n;k++){const a=P((k+.08)/n),e=P((k+.86)/n);quad(sub(a,w),add(a,w),add(e,w),sub(e,w),c);quad(sub(e,w),add(e,w),add(a,w),sub(a,w),c);for(const s of[-1,1]){const u=[w[0]*s,.42,w[2]*s];cyl(add(P(k/n),u),add(P((k+1)/n),u),.025,.025,"#7a5232",4,false)}}}
+seed=11;anim(4,()=>{for(let i=0;i<64;i++){const a=rnd()*6.283,r=i<40?rnd()*44:48+rnd()*55,y=(i<40?-13:-11)-rnd()*7+(i%9===0&&r>50?16:0),s=2+rnd()*3.2+(r>48?2.5:0);for(let k=0;k<5;k++)ball(Math.cos(a)*r+(k-2)*s*.72,y+(k%2?.35*s:0)+s*.12*(2-Math.abs(k-2)),Math.sin(a)*r+(rnd()-.5)*s,s*(.95-.16*Math.abs(k-2)),s*.62*(1-.14*Math.abs(k-2)),s*.75,[1,.97,.93],9)}});
+const world=M;
+M=[];ID=N;AN=0;envelope(3.05,1.5,["#e4572e","#fffdf4","#f2b134","#fffdf4"]);cyl([0,1.15,0],[0,1.4,0],.24,.2,"#a33b2a",12);box(0,.06,0,1.15,.1,1.15,"#8a5b34");for(const s of[-1,1]){box(s*.55,.32,0,.07,.55,1.15,"#b07a48");box(0,.32,s*.55,1.15,.55,.07,"#b07a48")}for(const a of[-.5,.5])for(const b of[-.5,.5])cyl([a,.5,b],[a*.42,1.4,b*.42],.022,.022,"#5b4030",5);ball(0,1.28,0,.09,.16,.09,"#ffc24d",7);const balloon=M;
+M=[];anim(10,()=>{cyl([0,.2,0],[0,.72,0],.24,.17,"#ffffff",12);ball(0,.72,0,.17,.1,.17,"#ffffff",10);for(const s of[-1,1])cyl([s*.2,.66,0],[s*.29,.36,.05],.055,.05,"#ffffff",6)});for(const s of[-.1,.1])cyl([s,0,0],[s,.26,0],.075,.08,"#17405c",7);ball(0,.95,0,.17,.19,.17,"#c98d62",12);ball(0,1.03,-.03,.18,.15,.18,"#3a2a20",10);for(const s of[-.06,.06])ball(s,.96,.16,.022,.03,.02,"#1b1b1b",5);const figure=M;
+M=[];anim(10,()=>ball(0,.42,.17,.17,.19,.17,"#ffffff",10));const bump=M;
+// ---------- WebGL ----------
+const cv=$("#gl"),gl=cv.getContext("webgl2",{alpha:false,antialias:true});
+const HEAD=`#version 300 es
+precision highp float;precision highp int;
+`,VS=HEAD+`layout(location=0)in vec3 aP;layout(location=1)in vec3 aN;layout(location=2)in vec3 aC;layout(location=3)in vec2 aI;
+uniform mat4 uVP,uLP,uM;uniform vec3 uC[${N+1}];uniform vec2 uG[${N+1}];uniform float uT,uDyn;uniform vec3 uTint;out vec3 vP,vN,vC,vL;flat out vec2 vI;
+vec3 sig(float g){return g<.5?vec3(.86,.83,.75):g<1.5?vec3(.006,.33,.20):g<2.5?vec3(.90,.43,.03):vec3(.66,.075,.04);}
+void main(){int id=int(aI.x+.5);float a=aI.y;vec3 p=aP,n=aN;vC=aC;vI=vec2(aI.x,a);
+ if(uDyn>.5){p=(uM*vec4(p,1.)).xyz;n=normalize(mat3(uM)*n);if(a>9.5)vC=uTint;}
+ else{float f=aI.x*1.7;vec2 g=uG[id];
+  if(a>.5&&a<1.5){p.y+=sin(uT*1.7+f)*.06;p.x+=sin(uT*.8+f)*.07;}
+  else if(a>1.5&&a<2.5){float w=uT*.45+f;vec2 c=vec2(0.,-.9);p.z+=2.35;p.xz-=c+vec2(0.,0.);float s=sin(w),k=cos(w);p.xz=mat2(k,-s,s,k)*p.xz+c;n.xz=mat2(k,-s,s,k)*n.xz;p.y+=sin(uT*1.1+f)*.15;}
+  else if(a>2.9&&a<3.45){float w=uT*1.9+a*21.;p.y+=max(sin(w),-.5)*1.15-.1;}
+  else if(a>3.45&&a<3.6)p.y+=sin(uT*1.7+f)*.06+sin(uT*2.2)*.5;
+  else if(a>3.9&&a<4.1)p.x+=sin(uT*.05+p.z*.1)*2.;
+  else if(a>6.5&&a<8.5){float s=a<7.5?-1.:1.,w=g.x*1.75*s;vec3 h=vec3(s*.93,0.,1.85);p-=h;float sn=sin(w),c=cos(w);p.xz=mat2(c,sn,-sn,c)*p.xz;n.xz=mat2(c,sn,-sn,c)*n.xz;p+=h;vC=sig(g.y);}
+  else if(a>8.5&&a<9.5)vC=sig(g.y);
+  if(id<${N})p+=uC[id]+vec3(0.,sin(uT*.55+f)*.16,0.);}
+ vP=p;vN=n;vec4 l=uLP*vec4(p,1.);vL=l.xyz*.5+.5;gl_Position=uVP*vec4(p,1.);}`,
+FS=HEAD+`in vec3 vP,vN,vC,vL;flat in vec2 vI;uniform vec3 uEye;uniform float uT;uniform highp sampler2DShadow uS;out vec4 o;
+const vec3 SUN=vec3(.52,.72,.46);
+void main(){vec3 n=normalize(vN),v=normalize(uEye-vP);if(dot(n,v)<0.&&(vI.y<3.9||vI.y>4.1))n=-n;vec3 c=vC;float d=max(dot(n,SUN),0.),sh=1.;
+ if(vI.y<3.9||vI.y>4.1){vec3 q=vL;q.z-=.0016;if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.){sh=0.;for(int i=0;i<4;i++)sh+=texture(uS,q+vec3(vec2(float(i%2)-.5,float(i/2)-.5)/1500.,0.));sh*=.25;}}
+ float sp=0.;
+ if(vI.y>4.5&&vI.y<5.5){float w=sin(vP.x*3.1+uT*1.3)*sin(vP.z*3.7-uT*1.1)+.5*sin((vP.x+vP.z)*6.+uT*2.);n=normalize(vec3(.05*w,1.,.06*cos(vP.x*4.-uT)));c=mix(vec3(.01,.26,.40),vec3(.06,.55,.60),.5+.35*w);sp=pow(max(dot(reflect(-SUN,n),v),0.),60.)*1.3;c+=smoothstep(.93,1.,w)*.35;d=.8;}
+ else if(vI.y>5.5&&vI.y<6.5){float s=sin(vP.x*19.+sin(vP.y*2.)*1.5)*.5+.5,f=fract(vP.y*.9+uT*1.5+s*.4);c=mix(vec3(.25,.72,.82),vec3(1.),.35+.5*s*smoothstep(.1,.6,f));d=.75;}
+ vec3 hemi=mix(vec3(.30,.27,.36),vec3(.50,.66,.80),n.y*.5+.5);vec3 r=c*(hemi*.78+vec3(1.32,1.12,.84)*d*sh)+sp;
+ if(vI.y>3.9&&vI.y<4.1)r=mix(vec3(.70,.80,.96),vec3(1.24,1.19,1.12),smoothstep(-.7,.75,dot(n,SUN)));
+ r+=pow(1.-max(dot(n,v),0.),3.)*.13*vec3(.8,.95,1.)*(vI.y>3.9&&vI.y<4.1?0.:1.);
+ float f=1.-exp(-pow(distance(uEye,vP)*.0052,2.));r=mix(r,vec3(.60,.83,.90),f*.85);
+ r=r/(1.+r*.18);o=vec4(pow(r,vec3(1./2.2)),1.);}`,
+SV=VS,SF=HEAD+`void main(){}`,BV=HEAD+`out vec2 u;void main(){u=vec2(gl_VertexID&1,gl_VertexID>>1)*2.;gl_Position=vec4(u*2.-1.,.9999,1.);}`,
+BF=HEAD+`in vec2 u;uniform vec4 uL;out vec4 o;void main(){float e=(u.y-.5)*uL.z-uL.y;vec3 c=mix(vec3(1.,.90,.72),vec3(.55,.84,.92),smoothstep(-.28,.12,e));c=mix(c,vec3(.17,.55,.80),smoothstep(.08,.9,e));c=mix(vec3(.36,.72,.85),c,smoothstep(-.42,-.1,e));vec2 s=vec2((u.x-.5)*uL.z*uL.w-sin(uL.x+2.42)*1.1,e-.36);float d=length(s);if(cos(uL.x+2.42)>0.)c+=vec3(1.,.85,.5)*(smoothstep(.085,.07,d)*.8+.35*exp(-d*3.));o=vec4(c,1.);}`;
+function prog(v,f){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}
+ gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));const u={};for(let i=0;i<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i++){const n=gl.getActiveUniform(p,i).name;u[n.replace("[0]","")]=gl.getUniformLocation(p,n)}return{p,u}}
+function buf(a){const vao=gl.createVertexArray(),b=gl.createBuffer();gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);[[0,3,0],[1,3,12],[2,3,24],[3,2,36]].forEach(([i,n,o])=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,44,o)});return{vao,n:a.length/11}}
+let P,B,shade;const SZ=2048;
+function setup(){P={main:prog(VS,FS),dark:prog(SV,SF),sky:prog(BV,BF)};B={world:buf(world),balloon:buf(balloon),figure:buf(figure),bump:buf(bump)};const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,SZ,SZ,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
+ for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE],[gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL]])gl.texParameteri(gl.TEXTURE_2D,k,v);const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,t,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null);shade={t,f}}
+const persp=(f,asp,n,far,sx,sy)=>{const t=1/Math.tan(f/2);return[t/asp,0,0,0,0,t,0,0,sx,sy,(far+n)/(n-far),-1,0,0,2*far*n/(n-far),0]},ortho=(s,n,f)=>[1/s,0,0,0,0,1/s,0,0,0,0,2/(n-f),0,0,0,(f+n)/(n-f),1];
+function look(e,c,up){const z=norm(sub(e,c)),x=norm(cross(up,z)),y=cross(z,x),d=a=>-(a[0]*e[0]+a[1]*e[1]+a[2]*e[2]);return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,d(x),d(y),d(z),1]}
+function mul(a,b){const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s}return o}
+const model=(x,y,z,ry,sx,sy=sx,sz=sx)=>{const c=Math.cos(ry),s=Math.sin(ry);return new Float32Array([c*sx,0,-s*sx,0,0,sy,0,0,s*sz,0,c*sz,0,x,y,z,1])};
+// ---------- camera, balloon and walkers ----------
+const far=()=>phone()?74:57,cam={a:.5,h:.62,d:95,ta:.35,th:.56,td:60,f:[0,0,0],tf:[0,-1,0],sx:0,idle:0},fly={p:[4,9,14],q:0,at:0},gates=D.kinds.map(()=>({o:0,to:0,c:0}));
+const bobY=(i,t)=>C[i][1]+Math.sin(t*.55+i*1.7)*.16;
+function choose(i,keep){S.sel=i;const on=i>=0;cam.idle=0;if(on){cam.tf=[C[i][0],C[i][1]+1.1,C[i][2]];cam.td=phone()?17:13.5;cam.th=.27;cam.ta=Math.round((cam.a-.42)/6.28319)*6.28319+.42}else{cam.tf=[0,-1,0];cam.td=far();cam.th=.56}
+ fly.q=0;fly.at=0;$("#all").hidden=!on||!!S.game;if(!keep)refresh();else paint()}
+function paint(){D.kinds.forEach((k,i)=>{const s=S.game?(S.game.i<0||D.rounds[S.game.i]&&D.tours[D.rounds[S.game.i].tour][2]!==i?"none":S.game.shown||"none"):stateOf(i),g=gates[i];g.s=s;g.c={open:1,ask:2,closed:3,none:0}[s];g.to=s==="open"?1:s==="ask"?.12:0;const l=labels[i],n=S.states[i];l.sign.className="sign "+s;l.sign.textContent=MARK[s];l.name.textContent=NAMES[k]+(S.game||s==="none"?"":s==="open"?` ${num(n.open)}`:s==="ask"?` ${num(n.ask)}`:"");l.b.classList.toggle("on",S.sel===i);l.b.disabled=!!S.game;
+ l.b.setAttribute("aria-label",`${NAMES[k]}: ${n.open} let your group in, ${n.ask} need asking, ${n.closed} turn you away`)})}
+const labels=D.kinds.map((k,i)=>{const b=el("button","isle"),sign=el("span","sign none"),name=el("span","",NAMES[k]);b.append(sign,name);b.onclick=()=>choose(S.sel===i?-1:i);$("#isles").append(b);return{b,sign,name,w:NAMES[k].length*6.6+56}});
+$("#all").onclick=()=>choose(-1);
+// ---------- the game ----------
+const Q={open:["Let them in",r=>"Everyone meets every limit the listing gives."],ask:["Ask the operator",r=>`The listing ${r.why.includes("age")?"gives no minimum age, and there is a teenager in the group":r.why.includes("weight")?"gives no weight limit, and other tours of this kind often have one":"does not say"}. Silence is not a yes.`],closed:["Turn them away",r=>`${because("closed",r.why)}. Better to hear it now than at the meeting point.`]};
+function start(){S.game={i:-1,log:[],keep:S.people,preset:S.preset};document.body.classList.add("playing");$("#pass").hidden=true;$("#play").textContent="Stop playing";next()}
+function stop(){const g=S.game;S.game=null;S.people=g.keep;S.preset=g.preset;$("#card").hidden=true;$("#pass").hidden=false;$("#play").textContent="Play gatekeeper";people();choose(-1)}
+function dots(){const g=S.game,d=el("div");d.id="dots";D.rounds.forEach((_,i)=>d.append(el("i",g.log[i]==null?i===g.i?"now":"":g.log[i]?"good":"bad")));d.setAttribute("aria-label",`Group ${g.i+1} of ${D.rounds.length}`);return d}
+const tell=g=>g.map(p=>`${p.age} years, ${p.kg} kg${p.ex?", expecting":""}`);
+function next(){const g=S.game;g.i++;g.shown=null;const c=$("#card");if(g.i>=D.rounds.length){const n=g.log.filter(Boolean).length;const b=el("button","go","See what we found"),a=el("button","","Play again");b.onclick=()=>{stop();results()};a.onclick=()=>{g.i=-1;g.log=[];next()};const r=el("div","row");r.style.justifyContent="flex-start";r.append(b,a);
+  c.replaceChildren(el("h2","",n===D.rounds.length?"Every group at the right gate":`${n} of ${D.rounds.length} groups at the right gate`),el("p","","The hard ones are where the listing says nothing. That happens a lot: "+num(D.asks)+" of "+num(D.tours.length)+" tours leave at least one of our six groups without an answer."),r);choose(-1,true);c.focus({preventScroll:true});return}
+ const r=D.rounds[g.i],t=D.tours[r.tour];S.people=fromGroup(r.group);S.preset=r.group;people();refresh();choose(t[2],true);
+ const dl=el("dl"),row=(a,b,no)=>dl.append(el("dt","",a),el("dd",no?"no":"",b));row("Youngest age",t[3]||"not given",!t[3]);row("Weight limit",t[4]?t[4]+" kg":"not given",!t[4]);row("Expecting",["not mentioned","not allowed","allowed"][t[5]],!t[5]);
+ const u=el("ul","plain");tell(S.people).forEach((x,i)=>{const l=el("li","row"),m=el("span");m.style.cssText=`width:12px;height:16px;border-radius:6px 6px 3px 3px;background:${WEAR[i]}`;l.style.justifyContent="flex-start";l.append(m,x);u.append(l)});
+ const three=el("div","three");for(const k of["open","ask","closed"]){const b=el("button");b.append(el("span","sign "+k,MARK[k]),Q[k][0]);b.onclick=()=>judge(k);three.append(b)}
+ c.replaceChildren(dots(),el("h2","",t[0]),el("p","",`${NAMES[D.kinds[t[2]]]} in ${D.places[t[1]][1]}. At the gate:`),u,dl,three);c.hidden=false;c.scrollTop=0;c.focus({preventScroll:true})}
+function judge(k){const g=S.game,r=D.rounds[g.i],ok=k===r.answer;g.log[g.i]=ok;g.shown=r.answer;paint();fly.at=0;const c=$("#card"),b=el("button","go",g.i<D.rounds.length-1?"Next group":"Finish");b.onclick=next;const h=el("div","row");h.style.justifyContent="flex-start";h.append(el("span","sign "+r.answer,MARK[r.answer]),el("b","",Q[r.answer][0]));
+ c.replaceChildren(dots(),el("h2","",ok?"Right call":"Not this time"),h,el("p","",Q[r.answer][1](r)),el("p","",facts(D.tours[r.tour])+"."),b);b.focus({preventScroll:true})}
+$("#play").onclick=()=>S.game?stop():start();
+// ---------- results and notes ----------
+const ul=(...x)=>{const u=el("ul");x.forEach(t=>u.append(el("li","",t)));return u};
+function tip(e,x){e.addEventListener("pointermove",ev=>{const t=$("#tip");t.textContent=x;t.hidden=false;t.style.left=clamp(ev.clientX+14,6,innerWidth-270)+"px";t.style.top=clamp(ev.clientY+14,6,innerHeight-60)+"px"});e.addEventListener("pointerleave",()=>$("#tip").hidden=true)}
+let back;function sheet(name,nodes){back=document.activeElement;const s=$("#sheet"),x=el("button","go","Back to the islands"),i=el("div","in");x.id="shut";x.onclick=shut;i.append(...nodes);s.replaceChildren(x,i);s.setAttribute("aria-label",name);s.hidden=false;s.scrollTop=0;s.focus({preventScroll:true});S.hold=true}
+function shut(){$("#sheet").hidden=true;$("#tip").hidden=true;S.hold=false;if(back&&back.isConnected)back.focus({preventScroll:true})}
+function results(){const n=D.tours.length,G=Object.values(D.groups),F=D.feature,e=D.groups.expecting,big=el("div","big");
+ for(const[a,b]of[[num(D.asks),`of ${num(n)} listings leave at least one group without an answer`],[D.asks_half,"listings hold half of that question, weighted by reviews. Call these first"],[e.open,`listings clearly welcome someone who is expecting. ${num(e.ask)} say nothing`],[`${F.ours.total} vs ${F.popular.total}`,`group and activity matches: our featured ten against the ten most reviewed. ${F.ceiling} is the most possible`]]){const d=el("div");d.append(el("b","",a),b);big.append(d)}
+ const bars=el("div");for(const g of G){const r=el("div","bar"),d=el("div");for(const[k,c,w]of[["open","var(--open)","let in"],["ask","var(--ask)","ask first"],["closed","#c1422c","turned away"]]){if(!g[k])continue;const s=el("s","",g[k]/n>.06?`${Math.round(g[k]/n*100)}%`:"");s.style.cssText=`width:${g[k]/n*100}%;background:${c}`+(k==="ask"?";color:var(--ink)":"");tip(s,`${g.name}: ${num(g[k])} ${w}`);d.append(s)}r.append(el("span","",g.name),d);bars.append(r)}
+ const key=el("div","key");for(const[k,x]of[["open","Lets them in"],["ask","Does not say, so ask"],["closed","Turns them away"]]){const s=el("span");s.append(el("span","sign "+k,MARK[k]),x);key.append(s)}
+ const pick=(h,x)=>{const d=el("div"),u=el("ul","plain");for(const i of x.tours){const t=D.tours[i],l=el("li","",t[0]+" ");l.append(el("small","",`${NAMES[D.kinds[t[2]]]}, ${D.places[t[1]][1]}`));u.append(l)}d.append(el("h3","",h),u);return d},two=el("div","two");two.append(pick("Featured ten",F.ours),pick("Ten most reviewed",F.popular));
+ const reach=table(["Activities each group can surely do","Featured ten","Most reviewed"],Object.keys(D.groups).map(k=>[D.groups[k].name,F.ours.reach[k],F.popular.reach[k]]));
+ const calls=table(["Ask first","Destination","What is missing","Reviews"],D.calls.map(([i,m])=>[D.tours[i][0],D.places[D.tours[i][1]][1],m.map(x=>({age:"youngest age",weight:"weight limit",expecting:"expecting"})[x]).join(", "),num(D.tours[i][7])]));
+ const gaps=D.gaps.filter(g=>g.group!=="expecting"),by={};for(const g of gaps)(by[g.place]=by[g.place]||[]).push(`${D.groups[g.group].name.toLowerCase()} (${g.open})`);
+ sheet("Results",[el("h2","","Often the problem is silence, not a strict rule"),el("p","",`${num(n)} tours were checked against six made-up travel groups. ${G.filter(g=>g.ask>g.closed).length} of the six lose more tours to a missing answer than to a firm no.`),big,
+ el("h3","","Who can join"),key,bars,
+ el("h3","","Fix these listings first"),el("p","","Ranked by how many of the six groups are left waiting, times the number of reviews."),calls,
+ el("h3","","What to feature"),el("p","",`The most popular tours often leave out young families. This list keeps the same quality bar (rated ${4.5} or more, by at least 100 people, one per destination) and swaps until every group has something to do.`),reach,two,
+ el("h3","","Do not guess a missing weight limit"),el("p","",`Filling a blank with the usual limit for that activity missed by ${Math.round(D.usual.miss_kg)} kg or more half the time, no better than one limit for everything. It was too high ${Math.round(D.usual.too_high*100)}% of the time, which is the unsafe direction. So a blank stays a question.`),
+ el("h3","","Where some groups have almost nothing"),el("p","","Destinations with fewer than three tours sure to take the group. The expecting couple has this problem everywhere."),table(["Destination","Groups, with tours sure to take them"],Object.entries(by).map(([p,g])=>[(D.places.find(x=>x[0]===p)||[p,p])[1],g.join(", ")])),
+ el("h3","","What this does not show"),ul("The six groups are made up and count equally. Real bookings would weight them differently.","Reviews stand in for demand. The data has no prices, dates or bookings, so no extra sales are claimed.","No limit was checked with an operator. Do not use this to decide what is safe for you.")])}
+function table(head,rows){const w=el("div","scroll"),t=el("table"),h=el("tr");head.forEach(x=>h.append(el("th","",x)));t.append(h);rows.forEach(r=>{const q=el("tr");r.forEach(x=>q.append(el("td","",x)));t.append(q)});w.append(t);return w}
+function how(){const pre=el("pre","",D.sql),src=el("p"),a=el("a","","Global Commercial Excursion Physical Restrictions dataset");a.href="https://zenodo.org/records/23920221";src.append("Data: ",a,", TourLimits Safety Labs, 2026, CC BY 4.0. It collects limits from Viator and GetYourGuide listings.");
+ sheet("How it works",[el("h2","","How a gate decides"),el("p","","Everyone in the group must be able to join."),ul("One firm no shuts the gate: too young, too heavy, or not for anyone expecting.","If nothing says no but something is missing, the answer is ask.","The gate opens only when nothing stands in the way."),
+ el("h3","","When a missing limit matters"),ul(`Age: only for people under ${D.adult}.`,`Weight: only above ${D.light} kg, the lowest limit stated anywhere, and only for the ${D.matters.length} activities where at least one tour in ten states a limit.`,"Expecting: always."),
+ el("h3","","What is real here"),el("p","","Every tour, limit, rating and review count comes from the data. The islands, the balloon and the people are drawn. An island's gate shows the best answer among its tours."),
+ el("h3","","What to be careful about"),ul("The file's links to its own source pages did not open on 24 December 2026, so I could not trace a limit back to a listing.",`${D.off_topic} titles do not mention the activity they are filed under. They are counted, but never featured.`,"A blank may mean the listing said nothing, or that the people who made the file missed it. Both need a phone call."),
+ el("h3","","Keys"),el("p","","Arrow keys turn the view, plus and minus move closer or further. Escape goes back to all islands. In the game, 1 lets them in, 2 asks, 3 turns them away."),
+ el("h3","","Checks before anything is used"),el("p","","Every count below must be zero."),pre,src])}
+$("#openResults").onclick=results;$("#openHow").onclick=how;
+// ---------- input ----------
+const hold=new Map();let pinch=0,moved=0,down=null;
+cv.addEventListener("pointerdown",e=>{hold.set(e.pointerId,[e.clientX,e.clientY]);cv.setPointerCapture(e.pointerId);cam.idle=0;moved=0;down=[e.clientX,e.clientY]});
+cv.addEventListener("pointermove",e=>{const q=hold.get(e.pointerId);if(!q)return;const dx=e.clientX-q[0],dy=e.clientY-q[1];moved+=Math.abs(dx)+Math.abs(dy);hold.set(e.pointerId,[e.clientX,e.clientY]);cam.idle=0;if(hold.size===2){const[a,b]=[...hold.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)cam.td=clamp(cam.td*pinch/d,8,90);pinch=d;moved=99}else{cam.ta-=dx*.006;cam.th=clamp(cam.th+dy*.004,.05,1.35)}});
+for(const n of["pointerup","pointercancel"])cv.addEventListener(n,e=>{const one=hold.size===1;hold.delete(e.pointerId);pinch=0;if(n==="pointerup"&&one&&moved<8&&!S.game){let b=-1,m=1e9;labels.forEach((l,i)=>{if(!l.xy)return;const d=Math.hypot(l.xy[0]-e.clientX,l.xy[1]-e.clientY);if(d<l.xy[2]&&d<m){m=d;b=i}});if(b>=0&&b!==S.sel)choose(b)}});
+cv.addEventListener("wheel",e=>{e.preventDefault();cam.td=clamp(cam.td*Math.exp(e.deltaY*.001),8,90);cam.idle=0},{passive:false});
+addEventListener("keydown",e=>{if(!$("#sheet").hidden){if(e.key==="Escape")shut();else if(e.key==="Tab"){const f=[...$("#sheet").querySelectorAll("button,a")],a=document.activeElement;if(e.shiftKey?a===f[0]||a===$("#sheet"):a===f[f.length-1]){e.preventDefault();f[e.shiftKey?f.length-1:0].focus()}}return}
+ if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==="Escape"){if(S.game)stop();else if(S.sel>=0)choose(-1);return}
+ if(S.game&&!S.game.shown&&S.game.i<D.rounds.length&&"123".includes(e.key))return judge(["open","ask","closed"][e.key-1]);
+ const k={ArrowLeft:()=>cam.ta-=.15,ArrowRight:()=>cam.ta+=.15,ArrowUp:()=>cam.th=clamp(cam.th+.08,.05,1.35),ArrowDown:()=>cam.th=clamp(cam.th-.08,.05,1.35),"+":()=>cam.td=clamp(cam.td*.88,8,90),"=":()=>cam.td=clamp(cam.td*.88,8,90),"-":()=>cam.td=clamp(cam.td*1.13,8,90)}[e.key];if(k&&(e.target===cv||e.target===document.body)){e.preventDefault();k();cam.idle=0}});
+// ---------- frame ----------
+let last=0,lost=false,T=3;
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000||.016);last=now;if(document.hidden||S.hold||!gl||lost)return;const still=calm.matches;if(!still)T+=dt;
+ const r=Math.min(devicePixelRatio||1,phone()?1.5:1.75),w=Math.round(innerWidth*r),h=Math.round(innerHeight*r);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+ cam.idle+=dt;if(!still&&cam.idle>5&&S.sel<0&&!S.game)cam.ta+=dt*.035;const e=still?1:1-Math.exp(-dt*3.2);for(const k of["a","h","d"])cam[k]=mix(cam[k],cam["t"+k],e);cam.f=cam.f.map((x,i)=>mix(x,cam.tf[i],e));
+ const small=phone(),pass=!$("#pass").hidden,card=!$("#card").hidden;cam.sx=mix(cam.sx,small?0:(pass?400:0)/innerWidth-(card?410:0)/innerWidth,e);const sy=small?(card?-.5:-.42):0,asp=w/h,fov=.72,d=cam.d*(asp<1&&!small?1/asp:1),eye=[cam.f[0]+Math.sin(cam.a)*Math.cos(cam.h)*d,cam.f[1]+Math.sin(cam.h)*d,cam.f[2]+Math.cos(cam.a)*Math.cos(cam.h)*d];
+ const vp=mul(persp(fov,asp,.5,260,cam.sx,sy),look(eye,cam.f,[0,1,0])),size=clamp(d*.62,9,40),L=[.52,.72,.46],le=cam.f.map((x,i)=>x+L[i]*70),lp=mul(ortho(size,5,150),look(le,cam.f,[0,1,0]));
+ // the balloon drifts to the chosen island, then its people step out and walk to the gate
+ const s=S.sel,home=s<0?[Math.sin(T*.11)*9,8.4+Math.sin(T*.5)*.5,12+Math.cos(T*.13)*5]:[C[s][0]+4.1,bobY(s,T)+1.1+Math.sin(T*.9)*.12,C[s][2]+1.6],gap=Math.hypot(...sub(home,fly.p));
+ const sp=still?1:1-Math.exp(-dt*(gap>6?1.7:2.6));fly.p=fly.p.map((x,i)=>mix(x,home[i],sp));if(s>=0&&gap<1.2){fly.at+=dt;const go=gates[s].s==="open"?2:1;fly.q=still?go:fly.q<go?Math.min(go,fly.q+dt*.75):Math.max(go,fly.q-dt*1.5)}
+ gates.forEach(g=>g.o=still?g.to:mix(g.o,g.to,1-Math.exp(-dt*4)));
+ const walkers=S.people.map((p,i)=>{const n=S.people.length,a=i/n*6.283+.6,tall=p.age<18?mix(.42,1,clamp(p.age/17,0,1)):1,wide=clamp(Math.sqrt(p.kg/(70*tall)),.72,1.45)*Math.sqrt(tall),bk=[fly.p[0]+Math.cos(a)*(n>1?.27:0),fly.p[1]+.12,fly.p[2]+Math.sin(a)*(n>1?.27:0)];let pos=bk,ry=.4,sc=.85;
+  if(s>=0){const y=bobY(s,T),x=(i-(n-1)/2)*Math.min(.52,2.2/n),q=clamp(fly.q*1.15-i*.05,0,2),line=[C[s][0]+x,y+.01,C[s][2]+2.75],inn=[C[s][0]+x*.8,y+.01,C[s][2]+1.35];if(q<=1){const u=q*q*(3-2*q);pos=bk.map((v,k)=>mix(v,line[k],u));pos[1]+=Math.sin(u*3.14159)*.9;ry=mix(1.2,3.14,u)}else{const u=q-1;pos=line.map((v,k)=>mix(v,inn[k],u));pos[0]=mix(line[0],C[s][0]+clamp(x,-.45,.45),Math.sin(u*3.14159))*(u<1?1:1);if(u>=1)pos[0]=inn[0];pos[1]+=u<1?Math.abs(Math.sin(u*16+i))*.07:still?0:Math.max(0,Math.sin(T*6+i*1.4))*.16;ry=u<1?3.14:mix(3.14,.45,clamp(fly.at-4,0,1))}
+   if(q>=1&&gates[s].s!=="open"&&gates[s].s!=="none"&&!still)ry+=Math.sin(T*3+i)*.25}return{m:model(...pos,ry,wide*sc,tall*sc,wide*sc),c:hex(WEAR[i]),p}});
+ const ball0=model(...fly.p,.4+Math.sin(T*.2)*.15,1),cen=new Float32Array([...C.flat(),0,0,0]),ga=new Float32Array([...gates.flatMap(g=>[g.o,g.c]),0,0]);
+ const draw=(q,m,l)=>{gl.useProgram(q.p);const u=q.u;gl.uniformMatrix4fv(u.uVP,false,m);u.uLP&&gl.uniformMatrix4fv(u.uLP,false,l);gl.uniform3fv(u.uC,cen);gl.uniform2fv(u.uG,ga);gl.uniform1f(u.uT,T);u.uEye&&gl.uniform3fv(u.uEye,eye);u.uS&&gl.uniform1i(u.uS,0);gl.uniform1f(u.uDyn,0);gl.bindVertexArray(B.world.vao);gl.drawArrays(gl.TRIANGLES,0,B.world.n);
+  gl.uniform1f(u.uDyn,1);gl.uniformMatrix4fv(u.uM,false,ball0);gl.bindVertexArray(B.balloon.vao);gl.drawArrays(gl.TRIANGLES,0,B.balloon.n);for(const x of walkers){gl.uniformMatrix4fv(u.uM,false,x.m);u.uTint&&gl.uniform3fv(u.uTint,x.c);for(const b of x.p.ex?[B.figure,B.bump]:[B.figure]){gl.bindVertexArray(b.vao);gl.drawArrays(gl.TRIANGLES,0,b.n)}}};
+ gl.disable(gl.CULL_FACE);gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.bindTexture(gl.TEXTURE_2D,null);gl.bindFramebuffer(gl.FRAMEBUFFER,shade.f);gl.viewport(0,0,SZ,SZ);gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(2,4);draw(P.dark,lp,lp);gl.disable(gl.POLYGON_OFFSET_FILL);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,shade.t);gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.disable(gl.DEPTH_TEST);gl.useProgram(P.sky.p);gl.uniform4f(P.sky.u.uL,cam.a,cam.h-sy*.36,fov,asp);gl.bindVertexArray(B.world.vao);gl.drawArrays(gl.TRIANGLES,0,3);gl.enable(gl.DEPTH_TEST);draw(P.main,vp,lp);
+ // labels, nearest first, shrinking to a sign where they would overlap
+ const put=[],lim=small?innerHeight*(card?.42:.53):innerHeight-60,order=C.map((c,i)=>{const p=[c[0],bobY(i,T)+(s===i?3.1:2.5),c[2]],q=[0,1,3].map(k=>vp[k]*p[0]+vp[4+k]*p[1]+vp[8+k]*p[2]+vp[12+k]);return{i,z:q[2],x:(q[0]/q[2]*.5+.5)*innerWidth,y:(.5-q[1]/q[2]*.5)*innerHeight}}).sort((a,b)=>(b.i===s)-(a.i===s)||a.z-b.z);
+ for(const q of order){const l=labels[q.i],rt=small?innerWidth-6:innerWidth-(pass?408:8),k=innerHeight/(2*Math.tan(fov/2)*q.z);l.xy=q.z>0?[q.x,q.y+k*2.4,k*3.4]:null;let ok=q.z>.5&&q.y>(small?82:s<0?18:18)&&q.y<lim&&q.x>14&&q.x<rt-14&&!(s>=0&&q.i!==s);if(card&&!small&&q.x<420&&s<0)ok=false;if(!small&&q.x<370&&q.y<120)ok=false;let W=l.w,H=28,tiny=false;const hit=(ww)=>q.x-ww/2<4||q.x+ww/2>rt||put.some(p=>Math.abs(p.x-q.x)<(p.w+ww)/2+3&&Math.abs(p.y-q.y)<H);if(ok&&hit(W)){tiny=true;W=28;if(hit(W))ok=false}
+  l.b.hidden=!ok;if(ok){put.push({x:q.x,y:q.y,w:W});if(l.tiny!==tiny){l.tiny=tiny;l.b.classList.toggle("tiny",tiny)}l.b.style.transform=`translate(${(q.x-W/2).toFixed(1)}px,${(q.y-14).toFixed(1)}px)`;l.b.style.zIndex=put.length>99?0:99-put.length}}}
+S.people=fromGroup("toddler");S.preset="toddler";people();refresh();cam.td=far();
+if(gl){try{setup()}catch(e){console.error(e);lost=true}cv.addEventListener("webglcontextlost",e=>{e.preventDefault();lost=true});cv.addEventListener("webglcontextrestored",()=>{setup();lost=false})}
+if(!gl||lost){$("#top p").textContent="This browser cannot draw the 3D islands. The group, the tour list and the results still work."}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
