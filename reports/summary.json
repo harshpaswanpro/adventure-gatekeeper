@@ -1,0 +1,2021 @@
+{
+ "tours": 3637,
+ "places": 64,
+ "groups": {
+  "couple": {
+   "name": "Couple",
+   "people": [
+    [
+     28,
+     72
+    ],
+    [
+     27,
+     58
+    ]
+   ],
+   "open": 3637,
+   "ask": 0,
+   "closed": 0,
+   "why": {}
+  },
+  "toddler": {
+   "name": "Family with a 5-year-old",
+   "people": [
+    [
+     35,
+     78
+    ],
+    [
+     33,
+     62
+    ],
+    [
+     5,
+     18
+    ]
+   ],
+   "open": 1198,
+   "ask": 1114,
+   "closed": 1325,
+   "why": {
+    "age": 2439
+   }
+  },
+  "ten": {
+   "name": "Family with a 10-year-old",
+   "people": [
+    [
+     40,
+     79
+    ],
+    [
+     38,
+     65
+    ],
+    [
+     10,
+     32
+    ]
+   ],
+   "open": 2077,
+   "ask": 1114,
+   "closed": 446,
+   "why": {
+    "age": 1560
+   }
+  },
+  "teens": {
+   "name": "Parent and two teenagers",
+   "people": [
+    [
+     44,
+     74
+    ],
+    [
+     14,
+     50
+    ],
+    [
+     16,
+     58
+    ]
+   ],
+   "open": 2310,
+   "ask": 1114,
+   "closed": 213,
+   "why": {
+    "age": 1327
+   }
+  },
+  "expecting": {
+   "name": "Couple, one expecting",
+   "people": [
+    [
+     31,
+     76
+    ],
+    [
+     30,
+     66,
+     "expecting"
+    ]
+   ],
+   "open": 2,
+   "ask": 1297,
+   "closed": 2338,
+   "why": {
+    "expecting": 3635
+   }
+  },
+  "heavier": {
+   "name": "Friends, one at 115 kg",
+   "people": [
+    [
+     26,
+     70
+    ],
+    [
+     27,
+     115
+    ]
+   ],
+   "open": 2298,
+   "ask": 1103,
+   "closed": 236,
+   "why": {
+    "weight": 1339
+   }
+  }
+ },
+ "listings_with_questions": 2438,
+ "listings_for_half": 95,
+ "gaps": [
+  {
+   "place": "algarve",
+   "group": "expecting",
+   "tours": 60,
+   "open": 0,
+   "ask": 12,
+   "closed": 48
+  },
+  {
+   "place": "antalya",
+   "group": "expecting",
+   "tours": 93,
+   "open": 0,
+   "ask": 25,
+   "closed": 68
+  },
+  {
+   "place": "aruba",
+   "group": "expecting",
+   "tours": 84,
+   "open": 0,
+   "ask": 33,
+   "closed": 51
+  },
+  {
+   "place": "bali",
+   "group": "expecting",
+   "tours": 181,
+   "open": 0,
+   "ask": 20,
+   "closed": 161
+  },
+  {
+   "place": "banff",
+   "group": "toddler",
+   "tours": 7,
+   "open": 1,
+   "ask": 3,
+   "closed": 3
+  },
+  {
+   "place": "banff",
+   "group": "expecting",
+   "tours": 7,
+   "open": 0,
+   "ask": 1,
+   "closed": 6
+  },
+  {
+   "place": "banff",
+   "group": "heavier",
+   "tours": 7,
+   "open": 1,
+   "ask": 4,
+   "closed": 2
+  },
+  {
+   "place": "barbados",
+   "group": "expecting",
+   "tours": 28,
+   "open": 0,
+   "ask": 21,
+   "closed": 7
+  },
+  {
+   "place": "belize",
+   "group": "expecting",
+   "tours": 31,
+   "open": 0,
+   "ask": 13,
+   "closed": 18
+  },
+  {
+   "place": "big-island",
+   "group": "expecting",
+   "tours": 51,
+   "open": 0,
+   "ask": 25,
+   "closed": 26
+  },
+  {
+   "place": "cabo-san-lucas",
+   "group": "expecting",
+   "tours": 83,
+   "open": 0,
+   "ask": 34,
+   "closed": 49
+  },
+  {
+   "place": "cairns",
+   "group": "expecting",
+   "tours": 35,
+   "open": 0,
+   "ask": 15,
+   "closed": 20
+  },
+  {
+   "place": "cancun",
+   "group": "expecting",
+   "tours": 116,
+   "open": 0,
+   "ask": 27,
+   "closed": 89
+  },
+  {
+   "place": "cape-town",
+   "group": "expecting",
+   "tours": 83,
+   "open": 0,
+   "ask": 38,
+   "closed": 45
+  },
+  {
+   "place": "cappadocia",
+   "group": "expecting",
+   "tours": 70,
+   "open": 0,
+   "ask": 10,
+   "closed": 60
+  },
+  {
+   "place": "cappadocia",
+   "group": "heavier",
+   "tours": 70,
+   "open": 2,
+   "ask": 64,
+   "closed": 4
+  },
+  {
+   "place": "cozumel",
+   "group": "expecting",
+   "tours": 88,
+   "open": 0,
+   "ask": 37,
+   "closed": 51
+  },
+  {
+   "place": "crete",
+   "group": "expecting",
+   "tours": 38,
+   "open": 0,
+   "ask": 16,
+   "closed": 22
+  },
+  {
+   "place": "curacao",
+   "group": "expecting",
+   "tours": 32,
+   "open": 0,
+   "ask": 14,
+   "closed": 18
+  },
+  {
+   "place": "dubai",
+   "group": "expecting",
+   "tours": 123,
+   "open": 0,
+   "ask": 37,
+   "closed": 86
+  },
+  {
+   "place": "dubrovnik",
+   "group": "expecting",
+   "tours": 36,
+   "open": 0,
+   "ask": 16,
+   "closed": 20
+  },
+  {
+   "place": "fethiye",
+   "group": "expecting",
+   "tours": 26,
+   "open": 0,
+   "ask": 4,
+   "closed": 22
+  },
+  {
+   "place": "gold-coast",
+   "group": "expecting",
+   "tours": 36,
+   "open": 0,
+   "ask": 6,
+   "closed": 30
+  },
+  {
+   "place": "gran-canaria",
+   "group": "expecting",
+   "tours": 40,
+   "open": 0,
+   "ask": 12,
+   "closed": 28
+  },
+  {
+   "place": "grand-cayman",
+   "group": "expecting",
+   "tours": 22,
+   "open": 0,
+   "ask": 17,
+   "closed": 5
+  },
+  {
+   "place": "hurghada",
+   "group": "expecting",
+   "tours": 152,
+   "open": 0,
+   "ask": 70,
+   "closed": 82
+  },
+  {
+   "place": "ibiza",
+   "group": "expecting",
+   "tours": 23,
+   "open": 0,
+   "ask": 15,
+   "closed": 8
+  },
+  {
+   "place": "interlaken",
+   "group": "expecting",
+   "tours": 18,
+   "open": 0,
+   "ask": 5,
+   "closed": 13
+  },
+  {
+   "place": "juneau",
+   "group": "toddler",
+   "tours": 18,
+   "open": 0,
+   "ask": 15,
+   "closed": 3
+  },
+  {
+   "place": "juneau",
+   "group": "ten",
+   "tours": 18,
+   "open": 0,
+   "ask": 15,
+   "closed": 3
+  },
+  {
+   "place": "juneau",
+   "group": "expecting",
+   "tours": 18,
+   "open": 0,
+   "ask": 16,
+   "closed": 2
+  },
+  {
+   "place": "kauai",
+   "group": "expecting",
+   "tours": 54,
+   "open": 0,
+   "ask": 26,
+   "closed": 28
+  },
+  {
+   "place": "ketchikan",
+   "group": "expecting",
+   "tours": 9,
+   "open": 0,
+   "ask": 6,
+   "closed": 3
+  },
+  {
+   "place": "key-west",
+   "group": "expecting",
+   "tours": 54,
+   "open": 0,
+   "ask": 32,
+   "closed": 22
+  },
+  {
+   "place": "koh-samui",
+   "group": "expecting",
+   "tours": 38,
+   "open": 0,
+   "ask": 1,
+   "closed": 37
+  },
+  {
+   "place": "krabi",
+   "group": "expecting",
+   "tours": 83,
+   "open": 0,
+   "ask": 11,
+   "closed": 72
+  },
+  {
+   "place": "la-fortuna",
+   "group": "expecting",
+   "tours": 37,
+   "open": 0,
+   "ask": 1,
+   "closed": 36
+  },
+  {
+   "place": "las-vegas",
+   "group": "expecting",
+   "tours": 57,
+   "open": 0,
+   "ask": 21,
+   "closed": 36
+  },
+  {
+   "place": "madeira",
+   "group": "expecting",
+   "tours": 36,
+   "open": 0,
+   "ask": 12,
+   "closed": 24
+  },
+  {
+   "place": "mallorca",
+   "group": "expecting",
+   "tours": 40,
+   "open": 0,
+   "ask": 28,
+   "closed": 12
+  },
+  {
+   "place": "manuel-antonio",
+   "group": "expecting",
+   "tours": 34,
+   "open": 0,
+   "ask": 13,
+   "closed": 21
+  },
+  {
+   "place": "marrakech",
+   "group": "expecting",
+   "tours": 80,
+   "open": 0,
+   "ask": 28,
+   "closed": 52
+  },
+  {
+   "place": "maui",
+   "group": "expecting",
+   "tours": 84,
+   "open": 0,
+   "ask": 40,
+   "closed": 44
+  },
+  {
+   "place": "miami",
+   "group": "expecting",
+   "tours": 62,
+   "open": 0,
+   "ask": 27,
+   "closed": 35
+  },
+  {
+   "place": "montego-bay",
+   "group": "expecting",
+   "tours": 63,
+   "open": 0,
+   "ask": 27,
+   "closed": 36
+  },
+  {
+   "place": "nassau",
+   "group": "expecting",
+   "tours": 35,
+   "open": 0,
+   "ask": 15,
+   "closed": 20
+  },
+  {
+   "place": "oahu",
+   "group": "expecting",
+   "tours": 146,
+   "open": 0,
+   "ask": 67,
+   "closed": 79
+  },
+  {
+   "place": "orlando",
+   "group": "expecting",
+   "tours": 19,
+   "open": 0,
+   "ask": 14,
+   "closed": 5
+  },
+  {
+   "place": "phuket",
+   "group": "expecting",
+   "tours": 132,
+   "open": 0,
+   "ask": 6,
+   "closed": 126
+  },
+  {
+   "place": "playa-del-carmen",
+   "group": "expecting",
+   "tours": 52,
+   "open": 0,
+   "ask": 18,
+   "closed": 34
+  },
+  {
+   "place": "puerto-vallarta",
+   "group": "expecting",
+   "tours": 79,
+   "open": 0,
+   "ask": 24,
+   "closed": 55
+  },
+  {
+   "place": "punta-cana",
+   "group": "expecting",
+   "tours": 145,
+   "open": 0,
+   "ask": 20,
+   "closed": 125
+  },
+  {
+   "place": "queenstown",
+   "group": "expecting",
+   "tours": 38,
+   "open": 0,
+   "ask": 20,
+   "closed": 18
+  },
+  {
+   "place": "reykjavik",
+   "group": "expecting",
+   "tours": 68,
+   "open": 0,
+   "ask": 29,
+   "closed": 39
+  },
+  {
+   "place": "roatan",
+   "group": "expecting",
+   "tours": 75,
+   "open": 0,
+   "ask": 41,
+   "closed": 34
+  },
+  {
+   "place": "rovaniemi",
+   "group": "expecting",
+   "tours": 39,
+   "open": 0,
+   "ask": 8,
+   "closed": 31
+  },
+  {
+   "place": "san-juan",
+   "group": "expecting",
+   "tours": 44,
+   "open": 0,
+   "ask": 10,
+   "closed": 34
+  },
+  {
+   "place": "santorini",
+   "group": "expecting",
+   "tours": 43,
+   "open": 2,
+   "ask": 26,
+   "closed": 15
+  },
+  {
+   "place": "sedona",
+   "group": "toddler",
+   "tours": 7,
+   "open": 1,
+   "ask": 3,
+   "closed": 3
+  },
+  {
+   "place": "sedona",
+   "group": "expecting",
+   "tours": 7,
+   "open": 0,
+   "ask": 3,
+   "closed": 4
+  },
+  {
+   "place": "sedona",
+   "group": "heavier",
+   "tours": 7,
+   "open": 0,
+   "ask": 7,
+   "closed": 0
+  },
+  {
+   "place": "sharm-el-sheikh",
+   "group": "expecting",
+   "tours": 64,
+   "open": 0,
+   "ask": 30,
+   "closed": 34
+  },
+  {
+   "place": "skagway",
+   "group": "toddler",
+   "tours": 5,
+   "open": 2,
+   "ask": 2,
+   "closed": 1
+  },
+  {
+   "place": "skagway",
+   "group": "expecting",
+   "tours": 5,
+   "open": 0,
+   "ask": 3,
+   "closed": 2
+  },
+  {
+   "place": "split",
+   "group": "expecting",
+   "tours": 53,
+   "open": 0,
+   "ask": 19,
+   "closed": 34
+  },
+  {
+   "place": "st-lucia",
+   "group": "expecting",
+   "tours": 38,
+   "open": 0,
+   "ask": 11,
+   "closed": 27
+  },
+  {
+   "place": "st-thomas",
+   "group": "expecting",
+   "tours": 38,
+   "open": 0,
+   "ask": 23,
+   "closed": 15
+  },
+  {
+   "place": "tenerife",
+   "group": "expecting",
+   "tours": 70,
+   "open": 0,
+   "ask": 32,
+   "closed": 38
+  },
+  {
+   "place": "tromso",
+   "group": "toddler",
+   "tours": 13,
+   "open": 0,
+   "ask": 5,
+   "closed": 8
+  },
+  {
+   "place": "tromso",
+   "group": "expecting",
+   "tours": 13,
+   "open": 0,
+   "ask": 7,
+   "closed": 6
+  },
+  {
+   "place": "tulum",
+   "group": "expecting",
+   "tours": 67,
+   "open": 0,
+   "ask": 29,
+   "closed": 38
+  },
+  {
+   "place": "turks-and-caicos",
+   "group": "expecting",
+   "tours": 45,
+   "open": 0,
+   "ask": 22,
+   "closed": 23
+  },
+  {
+   "place": "whistler",
+   "group": "expecting",
+   "tours": 17,
+   "open": 0,
+   "ask": 8,
+   "closed": 9
+  }
+ ],
+ "usual_limit_test": {
+  "tested": 493,
+  "miss_kg": 9.0,
+  "plain_miss_kg": 9.0,
+  "within_10": 0.5943204868154158,
+  "plain_within_10": 0.5415821501014199,
+  "too_high": 0.40973630831643004
+ },
+ "off_topic": 49,
+ "age_mistakes": 1,
+ "activities": [
+  {
+   "activity": "boat",
+   "tours": 536,
+   "with_age": 187,
+   "with_kg": 10,
+   "with_expecting": 185,
+   "usual_age": 4.0,
+   "usual_kg": 130.0,
+   "lowest_kg": 118.0,
+   "highest_kg": 150.0,
+   "weight_matters": false,
+   "groups": {
+    "couple": {
+     "open": 536,
+     "ask": 0,
+     "closed": 0
+    },
+    "toddler": {
+     "open": 143,
+     "ask": 349,
+     "closed": 44
+    },
+    "ten": {
+     "open": 165,
+     "ask": 349,
+     "closed": 22
+    },
+    "teens": {
+     "open": 171,
+     "ask": 349,
+     "closed": 16
+    },
+    "expecting": {
+     "open": 2,
+     "ask": 351,
+     "closed": 183
+    },
+    "heavier": {
+     "open": 536,
+     "ask": 0,
+     "closed": 0
+    }
+   }
+  },
+  {
+   "activity": "snorkeling",
+   "tours": 435,
+   "with_age": 284,
+   "with_kg": 27,
+   "with_expecting": 217,
+   "usual_age": 5.0,
+   "usual_kg": 127.0,
+   "lowest_kg": 95.0,
+   "highest_kg": 180.0,
+   "weight_matters": false,
+   "groups": {
+    "couple": {
+     "open": 435,
+     "ask": 0,
+     "closed": 0
+    },
+    "toddler": {
+     "open": 167,
+     "ask": 151,
+     "closed": 117
+    },
+    "ten": {
+     "open": 262,
+     "ask": 151,
+     "closed": 22
+    },
+    "teens": {
+     "open": 280,
+     "ask": 151,
+     "closed": 4
+    },
+    "expecting": {
+     "open": 0,
+     "ask": 218,
+     "closed": 217
+    },
+    "heavier": {
+     "open": 433,
+     "ask": 0,
+     "closed": 2
+    }
+   }
+  },
+  {
+   "activity": "atv",
+   "tours": 389,
+   "with_age": 315,
+   "with_kg": 51,
+   "with_expecting": 335,
+   "usual_age": 6.0,
+   "usual_kg": 120.0,
+   "lowest_kg": 91.0,
+   "highest_kg": 181.0,
+   "weight_matters": true,
+   "groups": {
+    "couple": {
+     "open": 389,
+     "ask": 0,
+     "closed": 0
+    },
+    "toddler": {
+     "open": 141,
+     "ask": 74,
+     "closed": 174
+    },
+    "ten": {
+     "open": 217,
+     "ask": 74,
+     "closed": 98
+    },
+    "teens": {
+     "open": 244,
+     "ask": 74,
+     "closed": 71
+    },
+    "expecting": {
+     "open": 0,
+     "ask": 54,
+     "closed": 335
+    },
+    "heavier": {
+     "open": 45,
+     "ask": 338,
+     "closed": 6
+    }
+   }
+  },
+  {
+   "activity": "horseback",
+   "tours": 292,
+   "with_age": 249,
+   "with_kg": 113,
+   "with_expecting": 249,
+   "usual_age": 6.0,
+   "usual_kg": 104.0,
+   "lowest_kg": 80.0,
+   "highest_kg": 136.0,
+   "weight_matters": true,
+   "groups": {
+    "couple": {
+     "open": 292,
+     "ask": 0,
+     "closed": 0
+    },
+    "toddler": {
+     "open": 108,
+     "ask": 43,
+     "closed": 141
+    },
+    "ten": {
+     "open": 212,
+     "ask": 43,
+     "closed": 37
+    },
+    "teens": {
+     "open": 234,
+     "ask": 43,
+     "closed": 15
+    },
+    "expecting": {
+     "open": 0,
+     "ask": 43,
+     "closed": 249
+    },
+    "heavier": {
+     "open": 8,
+     "ask": 179,
+     "closed": 105
+    }
+   }
+  },
+  {
+   "activity": "scuba",
+   "tours": 284,
+   "with_age": 247,
+   "with_kg": 4,
+   "with_expecting": 234,
+   "usual_age": 10.0,
+   "usual_kg": 130.5,
+   "lowest_kg": 125.0,
+   "highest_kg": 136.0,
+   "weight_matters": false,
+   "groups": {
+    "couple": {
+     "open": 284,
+     "ask": 0,
+     "closed": 0
+    },
+    "toddler": {
+     "open": 18,
+     "ask": 37,
+     "closed": 229
+    },
+    "ten": {
+     "open": 194,
+     "ask": 37,
+     "closed": 53
+    },
+    "teens": {
+     "open": 235,
+     "ask": 37,
+     "closed": 12
+    },
+    "expecting": {
+     "open": 0,
+     "ask": 50,
+     "closed": 234
+    },
+    "heavier": {
+     "open": 284,
+     "ask": 0,
+     "closed": 0
+    }
+   }
+  },
+  {
+   "activity": "cave",
+   "tours": 172,
+   "with_age": 92,
+   "with_kg": 13,
+   "with_expecting": 77,
+   "usual_age": 5.0,
+   "usual_kg": 125.0,
+   "lowest_kg": 110.0,
+   "highest_kg": 150.0,
+   "weight_matters": false,
+   "groups": {
+    "couple": {
+     "open": 172,
+     "ask": 0,
+     "closed": 0
+    },
+    "toddler": {
+     "open": 53,
+     "ask": 80,
+     "closed": 39
+    },
+    "ten": {
+     "open": 77,
+     "ask": 80,
+     "closed": 15
+    },
+    "teens": {
+     "open": 85,
+     "ask": 80,
+     "closed": 7
+    },
+    "expecting": {
+     "open": 0,
+     "ask": 95,
+     "closed": 77
+    },
+    "heavier": {
+     "open": 169,
+     "ask": 0,
+     "closed": 3
+    }
+   }
+  },
+  {
+   "activity": "kayaking",
+   "tours": 156,
+   "with_age": 130,
+   "with_kg": 22,
+   "with_expecting": 71,
+   "usual_age": 5.0,
+   "usual_kg": 110.5,
+   "lowest_kg": 91.0,
+   "highest_kg": 181.0,
+   "weight_matters": true,
+   "groups": {
+    "couple": {
+     "open": 156,
+     "ask": 0,
+     "closed": 0
+    },
+    "toddler": {
+     "open": 72,
+     "ask": 26,
+     "closed": 58
+    },
+    "ten": {
+     "open": 107,
+     "ask": 26,
+     "closed": 23
+    },
+    "teens": {
+     "open": 116,
+     "ask": 26,
+     "closed": 14
+    },
+    "expecting": {
+     "open": 0,
+     "ask": 85,
+     "closed": 71
+    },
+    "heavier": {
+     "open": 8,
+     "ask": 134,
+     "closed": 14
+    }
+   }
+  },
+  {
+   "activity": "jet-ski",
+   "tours": 151,
+   "with_age": 96,
+   "with_kg": 10,
+   "with_expecting": 131,
+   "usual_age": 10.0,
+   "usual_kg": 119.0,
+   "lowest_kg": 90.0,
+   "highest_kg": 160.0,
+   "weight_matters": false,
+   "groups": {
+    "couple": {
+     "open": 151,
+     "ask": 0,
+     "closed": 0
+    },
+    "toddler": {
+     "open": 15,
+     "ask": 55,
+     "closed": 81
+    },
+    "ten": {
+     "open": 58,
+     "ask": 55,
+     "closed": 38
+    },
+    "teens": {
+     "open": 65,
+     "ask": 55,
+     "closed": 31
+    },
+    "expecting": {
+     "open": 0,
+     "ask": 20,
+     "closed": 131
+    },
+    "heavier": {
+     "open": 146,
+     "ask": 0,
+     "closed": 5
+    }
+   }
+  },
+  {
+   "activity": "zipline",
+   "tours": 150,
+   "with_age": 133,
+   "with_kg": 87,
+   "with_expecting": 140,
+   "usual_age": 5.0,
+   "usual_kg": 120.0,
+   "lowest_kg": 100.0,
+   "highest_kg": 170.0,
+   "weight_matters": true,
+   "groups": {
+    "couple": {
+     "open": 150,
+     "ask": 0,
+     "closed": 0
+    },
+    "toddler": {
+     "open": 73,
+     "ask": 17,
+     "closed": 60
+    },
+    "ten": {
+     "open": 123,
+     "ask": 17,
+     "closed": 10
+    },
+    "teens": {
+     "open": 129,
+     "ask": 17,
+     "closed": 4
+    },
+    "expecting": {
+     "open": 0,
+     "ask": 10,
+     "closed": 140
+    },
+    "heavier": {
+     "open": 60,
+     "ask": 63,
+     "closed": 27
+    }
+   }
+  },
+  {
+   "activity": "buggy",
+   "tours": 144,
+   "with_age": 92,
+   "with_kg": 3,
+   "with_expecting": 110,
+   "usual_age": 6.0,
+   "usual_kg": 110.0,
+   "lowest_kg": 109.0,
+   "highest_kg": 120.0,
+   "weight_matters": false,
+   "groups": {
+    "couple": {
+     "open": 144,
+     "ask": 0,
+     "closed": 0
+    },
+    "toddler": {
+     "open": 45,
+     "ask": 52,
+     "closed": 47
+    },
+    "ten": {
+     "open": 79,
+     "ask": 52,
+     "closed": 13
+    },
+    "teens": {
+     "open": 80,
+     "ask": 52,
+     "closed": 12
+    },
+    "expecting": {
+     "open": 0,
+     "ask": 34,
+     "closed": 110
+    },
+    "heavier": {
+     "open": 142,
+     "ask": 0,
+     "closed": 2
+    }
+   }
+  },
+  {
+   "activity": "whale-watching",
+   "tours": 130,
+   "with_age": 62,
+   "with_kg": 3,
+   "with_expecting": 52,
+   "usual_age": 3.5,
+   "usual_kg": 136.0,
+   "lowest_kg": 136.0,
+   "highest_kg": 140.0,
+   "weight_matters": false,
+   "groups": {
+    "couple": {
+     "open": 130,
+     "ask": 0,
+     "closed": 0
+    },
+    "toddler": {
+     "open": 44,
+     "ask": 68,
+     "closed": 18
+    },
+    "ten": {
+     "open": 60,
+     "ask": 68,
+     "closed": 2
+    },
+    "teens": {
+     "open": 61,
+     "ask": 68,
+     "closed": 1
+    },
+    "expecting": {
+     "open": 0,
+     "ask": 78,
+     "closed": 52
+    },
+    "heavier": {
+     "open": 130,
+     "ask": 0,
+     "closed": 0
+    }
+   }
+  },
+  {
+   "activity": "paragliding",
+   "tours": 105,
+   "with_age": 100,
+   "with_kg": 36,
+   "with_expecting": 95,
+   "usual_age": 6.0,
+   "usual_kg": 100.0,
+   "lowest_kg": 80.0,
+   "highest_kg": 122.0,
+   "weight_matters": true,
+   "groups": {
+    "couple": {
+     "open": 105,
+     "ask": 0,
+     "closed": 0
+    },
+    "toddler": {
+     "open": 46,
+     "ask": 5,
+     "closed": 54
+    },
+    "ten": {
+     "open": 79,
+     "ask": 5,
+     "closed": 21
+    },
+    "teens": {
+     "open": 98,
+     "ask": 5,
+     "closed": 2
+    },
+    "expecting": {
+     "open": 0,
+     "ask": 10,
+     "closed": 95
+    },
+    "heavier": {
+     "open": 10,
+     "ask": 69,
+     "closed": 26
+    }
+   }
+  },
+  {
+   "activity": "helicopter",
+   "tours": 100,
+   "with_age": 70,
+   "with_kg": 45,
+   "with_expecting": 13,
+   "usual_age": 2.0,
+   "usual_kg": 125.0,
+   "lowest_kg": 104.0,
+   "highest_kg": 170.0,
+   "weight_matters": true,
+   "groups": {
+    "couple": {
+     "open": 100,
+     "ask": 0,
+     "closed": 0
+    },
+    "toddler": {
+     "open": 59,
+     "ask": 30,
+     "closed": 11
+    },
+    "ten": {
+     "open": 67,
+     "ask": 30,
+     "closed": 3
+    },
+    "teens": {
+     "open": 69,
+     "ask": 30,
+     "closed": 1
+    },
+    "expecting": {
+     "open": 0,
+     "ask": 87,
+     "closed": 13
+    },
+    "heavier": {
+     "open": 25,
+     "ask": 55,
+     "closed": 20
+    }
+   }
+  },
+  {
+   "activity": "rafting",
+   "tours": 99,
+   "with_age": 89,
+   "with_kg": 13,
+   "with_expecting": 85,
+   "usual_age": 6.0,
+   "usual_kg": 118.0,
+   "lowest_kg": 90.0,
+   "highest_kg": 125.0,
+   "weight_matters": true,
+   "groups": {
+    "couple": {
+     "open": 99,
+     "ask": 0,
+     "closed": 0
+    },
+    "toddler": {
+     "open": 33,
+     "ask": 10,
+     "closed": 56
+    },
+    "ten": {
+     "open": 69,
+     "ask": 10,
+     "closed": 20
+    },
+    "teens": {
+     "open": 85,
+     "ask": 10,
+     "closed": 4
+    },
+    "expecting": {
+     "open": 0,
+     "ask": 14,
+     "closed": 85
+    },
+    "heavier": {
+     "open": 8,
+     "ask": 86,
+     "closed": 5
+    }
+   }
+  },
+  {
+   "activity": "surfing",
+   "tours": 84,
+   "with_age": 81,
+   "with_kg": 1,
+   "with_expecting": 70,
+   "usual_age": 6.0,
+   "usual_kg": 104.0,
+   "lowest_kg": 104.0,
+   "highest_kg": 104.0,
+   "weight_matters": false,
+   "groups": {
+    "couple": {
+     "open": 84,
+     "ask": 0,
+     "closed": 0
+    },
+    "toddler": {
+     "open": 33,
+     "ask": 3,
+     "closed": 48
+    },
+    "ten": {
+     "open": 69,
+     "ask": 3,
+     "closed": 12
+    },
+    "teens": {
+     "open": 79,
+     "ask": 3,
+     "closed": 2
+    },
+    "expecting": {
+     "open": 0,
+     "ask": 14,
+     "closed": 70
+    },
+    "heavier": {
+     "open": 83,
+     "ask": 0,
+     "closed": 1
+    }
+   }
+  },
+  {
+   "activity": "dolphins",
+   "tours": 79,
+   "with_age": 31,
+   "with_kg": 2,
+   "with_expecting": 34,
+   "usual_age": 4.0,
+   "usual_kg": 100.0,
+   "lowest_kg": 100.0,
+   "highest_kg": 100.0,
+   "weight_matters": false,
+   "groups": {
+    "couple": {
+     "open": 79,
+     "ask": 0,
+     "closed": 0
+    },
+    "toddler": {
+     "open": 22,
+     "ask": 48,
+     "closed": 9
+    },
+    "ten": {
+     "open": 28,
+     "ask": 48,
+     "closed": 3
+    },
+    "teens": {
+     "open": 31,
+     "ask": 48,
+     "closed": 0
+    },
+    "expecting": {
+     "open": 0,
+     "ask": 45,
+     "closed": 34
+    },
+    "heavier": {
+     "open": 77,
+     "ask": 0,
+     "closed": 2
+    }
+   }
+  },
+  {
+   "activity": "parasailing",
+   "tours": 76,
+   "with_age": 64,
+   "with_kg": 10,
+   "with_expecting": 60,
+   "usual_age": 5.0,
+   "usual_kg": 140.0,
+   "lowest_kg": 91.0,
+   "highest_kg": 181.0,
+   "weight_matters": true,
+   "groups": {
+    "couple": {
+     "open": 76,
+     "ask": 0,
+     "closed": 0
+    },
+    "toddler": {
+     "open": 34,
+     "ask": 12,
+     "closed": 30
+    },
+    "ten": {
+     "open": 56,
+     "ask": 12,
+     "closed": 8
+    },
+    "teens": {
+     "open": 60,
+     "ask": 12,
+     "closed": 4
+    },
+    "expecting": {
+     "open": 0,
+     "ask": 16,
+     "closed": 60
+    },
+    "heavier": {
+     "open": 8,
+     "ask": 66,
+     "closed": 2
+    }
+   }
+  },
+  {
+   "activity": "hot-air-balloon",
+   "tours": 66,
+   "with_age": 62,
+   "with_kg": 13,
+   "with_expecting": 51,
+   "usual_age": 5.0,
+   "usual_kg": 110.0,
+   "lowest_kg": 100.0,
+   "highest_kg": 120.0,
+   "weight_matters": true,
+   "groups": {
+    "couple": {
+     "open": 66,
+     "ask": 0,
+     "closed": 0
+    },
+    "toddler": {
+     "open": 45,
+     "ask": 4,
+     "closed": 17
+    },
+    "ten": {
+     "open": 62,
+     "ask": 4,
+     "closed": 0
+    },
+    "teens": {
+     "open": 62,
+     "ask": 4,
+     "closed": 0
+    },
+    "expecting": {
+     "open": 0,
+     "ask": 15,
+     "closed": 51
+    },
+    "heavier": {
+     "open": 6,
+     "ask": 53,
+     "closed": 7
+    }
+   }
+  },
+  {
+   "activity": "canyoning",
+   "tours": 43,
+   "with_age": 41,
+   "with_kg": 6,
+   "with_expecting": 41,
+   "usual_age": 10.0,
+   "usual_kg": 120.0,
+   "lowest_kg": 115.0,
+   "highest_kg": 125.0,
+   "weight_matters": true,
+   "groups": {
+    "couple": {
+     "open": 43,
+     "ask": 0,
+     "closed": 0
+    },
+    "toddler": {
+     "open": 4,
+     "ask": 2,
+     "closed": 37
+    },
+    "ten": {
+     "open": 22,
+     "ask": 2,
+     "closed": 19
+    },
+    "teens": {
+     "open": 38,
+     "ask": 2,
+     "closed": 3
+    },
+    "expecting": {
+     "open": 0,
+     "ask": 2,
+     "closed": 41
+    },
+    "heavier": {
+     "open": 6,
+     "ask": 37,
+     "closed": 0
+    }
+   }
+  },
+  {
+   "activity": "submarine",
+   "tours": 43,
+   "with_age": 24,
+   "with_kg": 1,
+   "with_expecting": 5,
+   "usual_age": 2.0,
+   "usual_kg": 159.0,
+   "lowest_kg": 159.0,
+   "highest_kg": 159.0,
+   "weight_matters": false,
+   "groups": {
+    "couple": {
+     "open": 43,
+     "ask": 0,
+     "closed": 0
+    },
+    "toddler": {
+     "open": 22,
+     "ask": 19,
+     "closed": 2
+    },
+    "ten": {
+     "open": 23,
+     "ask": 19,
+     "closed": 1
+    },
+    "teens": {
+     "open": 24,
+     "ask": 19,
+     "closed": 0
+    },
+    "expecting": {
+     "open": 0,
+     "ask": 38,
+     "closed": 5
+    },
+    "heavier": {
+     "open": 43,
+     "ask": 0,
+     "closed": 0
+    }
+   }
+  },
+  {
+   "activity": "snowmobile",
+   "tours": 37,
+   "with_age": 26,
+   "with_kg": 0,
+   "with_expecting": 31,
+   "usual_age": 6.0,
+   "usual_kg": null,
+   "lowest_kg": null,
+   "highest_kg": null,
+   "weight_matters": false,
+   "groups": {
+    "couple": {
+     "open": 37,
+     "ask": 0,
+     "closed": 0
+    },
+    "toddler": {
+     "open": 7,
+     "ask": 11,
+     "closed": 19
+    },
+    "ten": {
+     "open": 23,
+     "ask": 11,
+     "closed": 3
+    },
+    "teens": {
+     "open": 24,
+     "ask": 11,
+     "closed": 2
+    },
+    "expecting": {
+     "open": 0,
+     "ask": 6,
+     "closed": 31
+    },
+    "heavier": {
+     "open": 37,
+     "ask": 0,
+     "closed": 0
+    }
+   }
+  },
+  {
+   "activity": "dog-sledding",
+   "tours": 22,
+   "with_age": 9,
+   "with_kg": 2,
+   "with_expecting": 16,
+   "usual_age": 4.0,
+   "usual_kg": 92.5,
+   "lowest_kg": 90.0,
+   "highest_kg": 95.0,
+   "weight_matters": false,
+   "groups": {
+    "couple": {
+     "open": 22,
+     "ask": 0,
+     "closed": 0
+    },
+    "toddler": {
+     "open": 6,
+     "ask": 13,
+     "closed": 3
+    },
+    "ten": {
+     "open": 9,
+     "ask": 13,
+     "closed": 0
+    },
+    "teens": {
+     "open": 9,
+     "ask": 13,
+     "closed": 0
+    },
+    "expecting": {
+     "open": 0,
+     "ask": 6,
+     "closed": 16
+    },
+    "heavier": {
+     "open": 20,
+     "ask": 0,
+     "closed": 2
+    }
+   }
+  },
+  {
+   "activity": "skydiving",
+   "tours": 19,
+   "with_age": 16,
+   "with_kg": 7,
+   "with_expecting": 14,
+   "usual_age": 12.0,
+   "usual_kg": 105.0,
+   "lowest_kg": 90.0,
+   "highest_kg": 136.0,
+   "weight_matters": true,
+   "groups": {
+    "couple": {
+     "open": 19,
+     "ask": 0,
+     "closed": 0
+    },
+    "toddler": {
+     "open": 7,
+     "ask": 3,
+     "closed": 9
+    },
+    "ten": {
+     "open": 7,
+     "ask": 3,
+     "closed": 9
+    },
+    "teens": {
+     "open": 9,
+     "ask": 3,
+     "closed": 7
+    },
+    "expecting": {
+     "open": 0,
+     "ask": 5,
+     "closed": 14
+    },
+    "heavier": {
+     "open": 2,
+     "ask": 12,
+     "closed": 5
+    }
+   }
+  },
+  {
+   "activity": "segway",
+   "tours": 18,
+   "with_age": 16,
+   "with_kg": 9,
+   "with_expecting": 17,
+   "usual_age": 12.0,
+   "usual_kg": 125.0,
+   "lowest_kg": 115.0,
+   "highest_kg": 159.0,
+   "weight_matters": true,
+   "groups": {
+    "couple": {
+     "open": 18,
+     "ask": 0,
+     "closed": 0
+    },
+    "toddler": {
+     "open": 0,
+     "ask": 2,
+     "closed": 16
+    },
+    "ten": {
+     "open": 4,
+     "ask": 2,
+     "closed": 12
+    },
+    "teens": {
+     "open": 16,
+     "ask": 2,
+     "closed": 0
+    },
+    "expecting": {
+     "open": 0,
+     "ask": 1,
+     "closed": 17
+    },
+    "heavier": {
+     "open": 9,
+     "ask": 9,
+     "closed": 0
+    }
+   }
+  },
+  {
+   "activity": "bungee",
+   "tours": 7,
+   "with_age": 7,
+   "with_kg": 5,
+   "with_expecting": 7,
+   "usual_age": 10.0,
+   "usual_kg": 115.0,
+   "lowest_kg": 100.0,
+   "highest_kg": 150.0,
+   "weight_matters": true,
+   "groups": {
+    "couple": {
+     "open": 7,
+     "ask": 0,
+     "closed": 0
+    },
+    "toddler": {
+     "open": 1,
+     "ask": 0,
+     "closed": 6
+    },
+    "ten": {
+     "open": 5,
+     "ask": 0,
+     "closed": 2
+    },
+    "teens": {
+     "open": 6,
+     "ask": 0,
+     "closed": 1
+    },
+    "expecting": {
+     "open": 0,
+     "ask": 0,
+     "closed": 7
+    },
+    "heavier": {
+     "open": 3,
+     "ask": 2,
+     "closed": 2
+    }
+   }
+  }
+ ],
+ "feature": {
+  "pool": 1410,
+  "ceiling": 26,
+  "ours": {
+   "tours": [
+    {
+     "id": "v308891P15",
+     "title": "Cancun ATV Jungle Adventure, Ziplines, Cenote and Tequila Tasting",
+     "place": "cancun",
+     "activity": "atv",
+     "rating": 4.7,
+     "reviews": 6357
+    },
+    {
+     "id": "v7053ZIP",
+     "title": "Puerto Vallarta Best Zipline Canopy + Tequila and Speed Boat Ride",
+     "place": "puerto-vallarta",
+     "activity": "boat",
+     "rating": 4.9,
+     "reviews": 4029
+    },
+    {
+     "id": "v212790P1",
+     "title": "Punta Cana Zipline Adventure with Buggies and Horseback Riding",
+     "place": "punta-cana",
+     "activity": "horseback",
+     "rating": 4.9,
+     "reviews": 5400
+    },
+    {
+     "id": "v45107P2",
+     "title": "San Juan Guided Turtle Snorkel Tour and Complimentary Videos",
+     "place": "san-juan",
+     "activity": "snorkeling",
+     "rating": 4.9,
+     "reviews": 19154
+    },
+    {
+     "id": "v375182P1",
+     "title": "Oahu: Grand Tour Around Island with Snorkeling",
+     "place": "oahu",
+     "activity": "snorkeling",
+     "rating": 4.8,
+     "reviews": 11350
+    },
+    {
+     "id": "v6841POOL",
+     "title": "Aruba Natural Pool and Indian Cave Rugged Jeep Safari",
+     "place": "aruba",
+     "activity": "cave",
+     "rating": 5.0,
+     "reviews": 9937
+    },
+    {
+     "id": "v34459P40",
+     "title": "Dubai Desert Safari Dune Bashing, 60min ATV Quad, Camel Ride, BBQ",
+     "place": "dubai",
+     "activity": "atv",
+     "rating": 4.9,
+     "reviews": 12885
+    },
+    {
+     "id": "v74349P1",
+     "title": "Juneau Wildlife Whale Watching",
+     "place": "juneau",
+     "activity": "whale-watching",
+     "rating": 5.0,
+     "reviews": 9574
+    },
+    {
+     "id": "v387548P2",
+     "title": "Santorini Standard Small-Group Catamaran Volcano, BBQ and Drinks",
+     "place": "santorini",
+     "activity": "boat",
+     "rating": 4.7,
+     "reviews": 132
+    },
+    {
+     "id": "v5645CAPPADOCIA",
+     "title": "Cappadocia Hot Air Balloon Ride / Royal Balloon",
+     "place": "cappadocia",
+     "activity": "hot-air-balloon",
+     "rating": 5.0,
+     "reviews": 8630
+    }
+   ],
+   "reach": {
+    "couple": 5,
+    "toddler": 5,
+    "ten": 5,
+    "teens": 5,
+    "expecting": 1,
+    "heavier": 5
+   },
+   "total": 26
+  },
+  "popular": {
+   "tours": [
+    {
+     "id": "v110186P2",
+     "title": "Chichen Itza, Cenote, and Valladolid Tour",
+     "place": "cancun",
+     "activity": "cave",
+     "rating": 4.7,
+     "reviews": 25672
+    },
+    {
+     "id": "v45107P2",
+     "title": "San Juan Guided Turtle Snorkel Tour and Complimentary Videos",
+     "place": "san-juan",
+     "activity": "snorkeling",
+     "rating": 4.9,
+     "reviews": 19154
+    },
+    {
+     "id": "v7096P31",
+     "title": "Adventure Bundle: Monkeyland, Ziplines & Buggies Punta Cana",
+     "place": "punta-cana",
+     "activity": "zipline",
+     "rating": 4.9,
+     "reviews": 13895
+    },
+    {
+     "id": "v34459P40",
+     "title": "Dubai Desert Safari Dune Bashing, 60min ATV Quad, Camel Ride, BBQ",
+     "place": "dubai",
+     "activity": "atv",
+     "rating": 4.9,
+     "reviews": 12885
+    },
+    {
+     "id": "v375182P1",
+     "title": "Oahu: Grand Tour Around Island with Snorkeling",
+     "place": "oahu",
+     "activity": "snorkeling",
+     "rating": 4.8,
+     "reviews": 11350
+    },
+    {
+     "id": "v6841POOL",
+     "title": "Aruba Natural Pool and Indian Cave Rugged Jeep Safari",
+     "place": "aruba",
+     "activity": "cave",
+     "rating": 5.0,
+     "reviews": 9937
+    },
+    {
+     "id": "v74349P1",
+     "title": "Juneau Wildlife Whale Watching",
+     "place": "juneau",
+     "activity": "whale-watching",
+     "rating": 5.0,
+     "reviews": 9574
+    },
+    {
+     "id": "v5645CAPPADOCIA",
+     "title": "Cappadocia Hot Air Balloon Ride / Royal Balloon",
+     "place": "cappadocia",
+     "activity": "hot-air-balloon",
+     "rating": 5.0,
+     "reviews": 8630
+    },
+    {
+     "id": "v17549P2",
+     "title": "Premium Small-Group Catamaran Cruise with BBQ, Open Bar, Transfer",
+     "place": "santorini",
+     "activity": "boat",
+     "rating": 4.9,
+     "reviews": 8237
+    },
+    {
+     "id": "v6654P2",
+     "title": "Koloa Zipline in Kauai",
+     "place": "kauai",
+     "activity": "zipline",
+     "rating": 5.0,
+     "reviews": 7574
+    }
+   ],
+   "reach": {
+    "couple": 5,
+    "toddler": 2,
+    "ten": 4,
+    "teens": 4,
+    "expecting": 0,
+    "heavier": 5
+   },
+   "total": 20
+  }
+ }
+}
