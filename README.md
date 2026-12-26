@@ -1,5 +1,7 @@
 # Adventure Gatekeeper
 
+> **Can this family join that tour?** 3,637 real tours checked. Calling 95 operators settles half of the open questions.
+
 Checks whether a travel group can join a tour before it pays, and lists which operators to call when the listing does not say.
 
 **[Fly between the islands](https://harshpaswanpro.github.io/adventure-gatekeeper/)**: put your group in a hot-air balloon, visit 25 floating adventure islands, and see which gates open. Then try the gatekeeper's job yourself.
@@ -94,3 +96,5 @@ With Docker: `docker build -t gatekeeper . && docker run --rm gatekeeper`
 [Global Commercial Excursion Physical Restrictions & Passenger Weight Limits Dataset](https://zenodo.org/records/23920221), TourLimits Safety Labs, CC BY 4.0. See [data/README.md](data/README.md).
 
 The code is under the MIT licence.
+
+**[See all my projects](https://harshpaswanpro.github.io/)** in one room.
